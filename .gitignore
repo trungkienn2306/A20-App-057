@@ -1,0 +1,64 @@
+# Environment
+.env
+.env.prod
+.env.local
+.env.*.local
+credentials.json
+
+# Large local model artifacts
+apps/ai-worker/src/llm-finetune/qwen2_5_1_5b_student_chatbot_merged/model.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / Frontend
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Testing artifacts
+test-results/
+playwright-report/
+playwright/.cache/
+
+# AI logs — all session.jsonl files, anywhere in the repo
+.ai-log/*.jsonl
+
+**/.ai-log/
+
+# Claude Code local settings (chứa absolute path — không commit)
+.claude/settings.json
+.claude/settings.local.json
+
+# Node
+node_modules/
+
+# Next
+.next/
+
+
+# Cursor local settings (chứa absolute path — không commit)
+# Chỉ ignore settings.local.json, còn .cursor/rules/ thì commit được
+.cursor/settings.local.json
+
+.playwright-mcp/
+
+credentials.json

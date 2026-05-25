@@ -1,0 +1,137 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Design Tokens — "The Digital Chancellor" (scholar_modern design system)
+   Source: docs/fe_references/scholar_modern/DESIGN.md
+
+   Rules:
+   - NO 1px solid borders for sectioning — use background color steps
+   - Depth via tonal layering, NOT drop-shadows
+   - Ghost border ONLY when accessibility requires it (outline_variant @ 15% opacity)
+   - Ambient glow shadows ONLY on floating elements (32px blur, 8px Y-offset, 4% opacity)
+───────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* ── Primary (Deep Navy) ─────────────────────────────────────────────────── */
+  --primary:                #003669;
+  --primary-container:      #134D8B;
+  --on-primary:             #ffffff;
+  --primary-fixed:          #d4e3f7;
+
+  /* ── Secondary (Academic Gold — use sparingly) ───────────────────────────── */
+  --secondary:              #735c00;
+  --secondary-container:    #f0c800;
+  --on-secondary:           #ffffff;
+
+  /* ── Tertiary (Critical / At-Risk Red) ──────────────────────────────────── */
+  --tertiary:               #73000b;
+  --tertiary-container:     #ffd9db;
+
+  /* ── Surface system (tonal layering — NO hard borders between layers) ────── */
+  --surface:                #f6f9ff;   /* base page background */
+  --surface-container-low:  #f0f4fa;   /* section backgrounds, sidebars */
+  --surface-container:      #e8eef7;   /* cards */
+  --surface-container-high: #dce5f1;   /* inputs, chips */
+  --surface-container-highest: #cfd8ea; /* strong accent areas */
+  --surface-container-lowest: #ffffff; /* cards that "float" above sections */
+
+  /* ── Text ────────────────────────────────────────────────────────────────── */
+  --on-background:          #171c21;   /* NEVER pure #000000 */
+  --on-surface:             #171c21;
+  --on-surface-variant:     #44546a;   /* labels, secondary text */
+  --on-primary-container:   #001d36;
+
+  /* ── Outline (ghost border only) ────────────────────────────────────────── */
+  --outline:                #74899f;
+  --outline-variant:        #c3d0de;   /* use at 15% opacity max */
+
+  /* ── SLA Status colors ───────────────────────────────────────────────────── */
+  --sla-overdue-bg:         #ffd9db;
+  --sla-overdue-border:     #73000b;
+  --sla-near-bg:            #fff3cd;
+  --sla-near-border:        #b45309;
+
+  /* ── Semantic status colors ──────────────────────────────────────────────── */
+  --status-success-bg:      #dcfce7;
+  --status-success-fg:      #15803d;
+  --status-error-bg:        var(--sla-overdue-bg);
+  --status-error-fg:        var(--sla-overdue-border);
+  --status-warning-bg:      var(--sla-near-bg);
+  --status-warning-fg:      var(--sla-near-border);
+
+  /* ── Typography ──────────────────────────────────────────────────────────── */
+  --font-serif:             'Noto Serif', Georgia, serif;
+  --font-sans:              'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* ── Type scale ──────────────────────────────────────────────────────────── */
+  --text-display-lg:        clamp(2.5rem, 4vw, 3.5rem);
+  --text-headline-md:       clamp(1.5rem, 2.5vw, 2rem);
+  --text-title-lg:          1.375rem;
+  --text-title-md:          1.125rem;
+  --text-title-sm:          0.9375rem;
+  --text-body-md:           1rem;
+  --text-body-sm:           0.875rem;
+  --text-label-md:          0.875rem;
+  --text-label-sm:          0.75rem;
+
+  /* ── Spacing ─────────────────────────────────────────────────────────────── */
+  --space-xs:   0.25rem;
+  --space-sm:   0.5rem;
+  --space-md:   1rem;
+  --space-lg:   1.5rem;
+  --space-xl:   2rem;
+  --space-2xl:  3rem;
+  --space-3xl:  4rem;
+
+  /* ── Radii ───────────────────────────────────────────────────────────────── */
+  --radius-sm:  0.25rem;
+  --radius-md:  0.375rem;   /* most components */
+  --radius-lg:  0.5rem;     /* cards, chips */
+  --radius-xl:  0.75rem;    /* primary buttons */
+  --radius-full: 9999px;    /* tags, pill badges */
+
+  /* ── Motion ──────────────────────────────────────────────────────────────── */
+  --duration-fast:   150ms;
+  --duration-normal: 300ms;
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Shadows (ambient glow only — never hard drop shadows) ──────────────── */
+  --shadow-float: 0 8px 32px rgba(23, 28, 33, 0.04);
+  --shadow-modal: 0 16px 48px rgba(23, 28, 33, 0.08);
+}
+
+/* ── Global base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--surface);
+  color: var(--on-background);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  color: var(--on-background);
+  line-height: 1.25;
+}
+
+/* ── Utility: gradient CTA ───────────────────────────────────────────────── */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+}
+
+/* ── Utility: glassmorphism (modals, floating nav) ───────────────────────── */
+.glass {
+  background: rgba(246, 249, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ── Utility: ghost border (accessibility fallback only) ─────────────────── */
+.ghost-border {
+  border: 1px solid rgba(195, 208, 222, 0.15);
+}

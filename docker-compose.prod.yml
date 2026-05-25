@@ -1,0 +1,777 @@
+services:
+  caddy:
+    image: caddy:2.9.1-alpine
+    container_name: ai20k_caddy
+    restart: always
+    depends_on:
+      frontend:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+      ai-worker:
+        condition: service_healthy
+      grafana:
+        condition: service_started
+      langfuse-web:
+        condition: service_started
+    ports:
+      - "${CADDY_HTTP_PORT:-80}:80"
+      - "${CADDY_HTTPS_PORT:-443}:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set APP_DOMAIN for the production frontend route}
+      API_DOMAIN: ${API_DOMAIN:?Set API_DOMAIN for the production API route}
+      AI_DOMAIN: ${AI_DOMAIN:?Set AI_DOMAIN for the production AI route}
+      GRAFANA_DOMAIN: ${GRAFANA_DOMAIN:?Set GRAFANA_DOMAIN for the protected Grafana route}
+      LANGFUSE_DOMAIN: ${LANGFUSE_DOMAIN:?Set LANGFUSE_DOMAIN for the protected Langfuse route}
+      S3_DOMAIN: ${S3_DOMAIN:?Set S3_DOMAIN for the browser-facing MinIO route}
+      CADDY_OPS_ALLOWED_RANGES: ${CADDY_OPS_ALLOWED_RANGES:?Set CADDY_OPS_ALLOWED_RANGES to explicit VPN, bastion, or office CIDRs}
+    volumes:
+      - ./ops/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - edge
+      - internal
+    labels:
+      logging: promtail
+      service: caddy
+      environment: production
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: ai20k_postgres_prod
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER for production}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD for production}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB for production}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: postgres
+      environment: production
+
+  redis:
+    image: redis:7-alpine
+    container_name: ai20k_redis_prod
+    restart: always
+    command: >
+      redis-server --maxmemory 150mb --maxmemory-policy noeviction --appendonly yes --appendfsync everysec
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: redis
+      environment: production
+
+  minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    container_name: ai20k_minio_prod
+    restart: always
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER for production}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD for production}
+      MINIO_API_CORS_ALLOW_ORIGIN: ${MINIO_API_CORS_ALLOW_ORIGIN:?Set MINIO_API_CORS_ALLOW_ORIGIN to the production frontend origin}
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: minio
+      environment: production
+
+  minio-bootstrap:
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    container_name: ai20k_minio_bootstrap_prod
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        for attempt in 1 2 3 4 5; do
+          if mc alias set local http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}" >/dev/null; then
+            break
+          fi
+          if [ "$${attempt}" = "5" ]; then
+            exit 1
+          fi
+          sleep 2
+        done
+        if [ "$${S3_ACCESS_KEY_ID}" = "$${MINIO_ROOT_USER}" ] || [ "$${LANGFUSE_S3_ACCESS_KEY_ID}" = "$${MINIO_ROOT_USER}" ]; then
+          echo "Scoped S3 access keys must not match MINIO_ROOT_USER" >&2
+          exit 1
+        fi
+        if [ "$${S3_ACCESS_KEY_ID}" = "$${LANGFUSE_S3_ACCESS_KEY_ID}" ]; then
+          echo "Application and Langfuse scoped S3 access keys must be distinct" >&2
+          exit 1
+        fi
+        mc mb --ignore-existing "local/$${S3_BUCKET_NAME}" >/dev/null
+        mc admin user add local "$${S3_ACCESS_KEY_ID}" "$${S3_SECRET_ACCESS_KEY}" >/dev/null 2>&1 || true
+        cat > /tmp/app-policy.json <<EOF
+        {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetBucketLocation","s3:ListBucket"],"Resource":["arn:aws:s3:::$${S3_BUCKET_NAME}"]},{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject","s3:AbortMultipartUpload","s3:ListMultipartUploadParts"],"Resource":["arn:aws:s3:::$${S3_BUCKET_NAME}/*"]}]}
+        EOF
+        mc admin policy remove local ai20k-app >/dev/null 2>&1 || true
+        mc admin policy create local ai20k-app /tmp/app-policy.json >/dev/null
+        mc admin policy attach local ai20k-app --user "$${S3_ACCESS_KEY_ID}" >/dev/null
+        if ! mc alias set app http://minio:9000 "$${S3_ACCESS_KEY_ID}" "$${S3_SECRET_ACCESS_KEY}" >/dev/null 2>/tmp/app-auth.err || ! mc ls "app/$${S3_BUCKET_NAME}" >/dev/null 2>/tmp/app-auth.err; then
+          if grep -Eiq "InvalidAccessKeyId|SignatureDoesNotMatch" /tmp/app-auth.err; then
+            mc admin user remove local "$${S3_ACCESS_KEY_ID}" >/dev/null
+            mc admin user add local "$${S3_ACCESS_KEY_ID}" "$${S3_SECRET_ACCESS_KEY}" >/dev/null
+            mc admin policy attach local ai20k-app --user "$${S3_ACCESS_KEY_ID}" >/dev/null
+            mc alias set app http://minio:9000 "$${S3_ACCESS_KEY_ID}" "$${S3_SECRET_ACCESS_KEY}" >/dev/null
+          else
+            echo "Application scoped S3 credential verification failed" >&2
+            exit 1
+          fi
+        fi
+        mc ls "app/$${S3_BUCKET_NAME}" >/dev/null
+        printf bootstrap | mc pipe "app/$${S3_BUCKET_NAME}/.bootstrap-check" >/dev/null
+        mc cat "app/$${S3_BUCKET_NAME}/.bootstrap-check" >/dev/null
+        mc rm "app/$${S3_BUCKET_NAME}/.bootstrap-check" >/dev/null
+        mc mb --ignore-existing "local/$${LANGFUSE_S3_BUCKET}" >/dev/null
+        mc admin user add local "$${LANGFUSE_S3_ACCESS_KEY_ID}" "$${LANGFUSE_S3_SECRET_ACCESS_KEY}" >/dev/null 2>&1 || true
+        cat > /tmp/langfuse-policy.json <<EOF
+        {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetBucketLocation","s3:ListBucket"],"Resource":["arn:aws:s3:::$${LANGFUSE_S3_BUCKET}"]},{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject","s3:AbortMultipartUpload","s3:ListMultipartUploadParts"],"Resource":["arn:aws:s3:::$${LANGFUSE_S3_BUCKET}/*"]}]}
+        EOF
+        mc admin policy remove local langfuse-app >/dev/null 2>&1 || true
+        mc admin policy create local langfuse-app /tmp/langfuse-policy.json >/dev/null
+        mc admin policy attach local langfuse-app --user "$${LANGFUSE_S3_ACCESS_KEY_ID}" >/dev/null
+        if ! mc alias set langfuse http://minio:9000 "$${LANGFUSE_S3_ACCESS_KEY_ID}" "$${LANGFUSE_S3_SECRET_ACCESS_KEY}" >/dev/null 2>/tmp/langfuse-auth.err || ! mc ls "langfuse/$${LANGFUSE_S3_BUCKET}" >/dev/null 2>/tmp/langfuse-auth.err; then
+          if grep -Eiq "InvalidAccessKeyId|SignatureDoesNotMatch" /tmp/langfuse-auth.err; then
+            mc admin user remove local "$${LANGFUSE_S3_ACCESS_KEY_ID}" >/dev/null
+            mc admin user add local "$${LANGFUSE_S3_ACCESS_KEY_ID}" "$${LANGFUSE_S3_SECRET_ACCESS_KEY}" >/dev/null
+            mc admin policy attach local langfuse-app --user "$${LANGFUSE_S3_ACCESS_KEY_ID}" >/dev/null
+            mc alias set langfuse http://minio:9000 "$${LANGFUSE_S3_ACCESS_KEY_ID}" "$${LANGFUSE_S3_SECRET_ACCESS_KEY}" >/dev/null
+          else
+            echo "Langfuse scoped S3 credential verification failed" >&2
+            exit 1
+          fi
+        fi
+        mc ls "langfuse/$${LANGFUSE_S3_BUCKET}" >/dev/null
+        printf bootstrap | mc pipe "langfuse/$${LANGFUSE_S3_BUCKET}/.bootstrap-check" >/dev/null
+        mc cat "langfuse/$${LANGFUSE_S3_BUCKET}/.bootstrap-check" >/dev/null
+        mc rm "langfuse/$${LANGFUSE_S3_BUCKET}/.bootstrap-check" >/dev/null
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER for production}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD for production}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Set S3_ACCESS_KEY_ID for production}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Set S3_SECRET_ACCESS_KEY for production}
+      S3_BUCKET_NAME: ${S3_BUCKET_NAME:?Set S3_BUCKET_NAME for production}
+      LANGFUSE_S3_ACCESS_KEY_ID: ${LANGFUSE_S3_ACCESS_KEY_ID:?Set LANGFUSE_S3_ACCESS_KEY_ID with bucket-scoped access}
+      LANGFUSE_S3_SECRET_ACCESS_KEY: ${LANGFUSE_S3_SECRET_ACCESS_KEY:?Set LANGFUSE_S3_SECRET_ACCESS_KEY with bucket-scoped access}
+      LANGFUSE_S3_BUCKET: ${LANGFUSE_S3_BUCKET:-langfuse}
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: minio-bootstrap
+      environment: production
+
+  neo4j:
+    image: neo4j:2026.04.0
+    container_name: ai20k_neo4j_prod
+    restart: always
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD for production}
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: neo4j
+      environment: production
+
+  langfuse-db:
+    image: postgres:15-alpine
+    container_name: ai20k_langfuse_db_prod
+    restart: always
+    environment:
+      POSTGRES_USER: ${LANGFUSE_POSTGRES_USER:?Set LANGFUSE_POSTGRES_USER for production}
+      POSTGRES_PASSWORD: ${LANGFUSE_POSTGRES_PASSWORD:?Set LANGFUSE_POSTGRES_PASSWORD for production}
+      POSTGRES_DB: ${LANGFUSE_POSTGRES_DB:-langfuse}
+    volumes:
+      - langfuse_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: langfuse-db
+      environment: production
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8.9.20-alpine
+    container_name: ai20k_langfuse_clickhouse_prod
+    restart: always
+    user: "101:101"
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-default}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:?Set CLICKHOUSE_USER for production}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?Set CLICKHOUSE_PASSWORD for production}
+    volumes:
+      - langfuse_clickhouse_data:/var/lib/clickhouse
+      - langfuse_clickhouse_logs:/var/log/clickhouse-server
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://127.0.0.1:8123/ping || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 1s
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: clickhouse
+      environment: production
+
+  langfuse-worker:
+    image: langfuse/langfuse-worker:3.114.0
+    container_name: ai20k_langfuse_worker_prod
+    restart: always
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-bootstrap:
+        condition: service_completed_successfully
+    environment:
+      NEXTAUTH_URL: https://${LANGFUSE_DOMAIN:?Set LANGFUSE_DOMAIN for production}
+      DATABASE_URL: postgresql://${LANGFUSE_POSTGRES_USER:?Set LANGFUSE_POSTGRES_USER for production}:${LANGFUSE_POSTGRES_PASSWORD:?Set LANGFUSE_POSTGRES_PASSWORD for production}@langfuse-db:5432/${LANGFUSE_POSTGRES_DB:-langfuse}
+      SALT: ${LANGFUSE_SALT:?Set LANGFUSE_SALT for production}
+      ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY:?Set LANGFUSE_ENCRYPTION_KEY for production}
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:?Set LANGFUSE_NEXTAUTH_SECRET for production}
+      TELEMETRY_ENABLED: "false"
+      LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+      CLICKHOUSE_MIGRATION_URL: clickhouse://${CLICKHOUSE_USER:?Set CLICKHOUSE_USER for production}:${CLICKHOUSE_PASSWORD:?Set CLICKHOUSE_PASSWORD for production}@clickhouse:9000
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:?Set CLICKHOUSE_USER for production}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?Set CLICKHOUSE_PASSWORD for production}
+      CLICKHOUSE_CLUSTER_ENABLED: "false"
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      LANGFUSE_S3_EVENT_UPLOAD_BUCKET: ${LANGFUSE_S3_BUCKET:-langfuse}
+      LANGFUSE_S3_EVENT_UPLOAD_REGION: ${S3_REGION:-us-east-1}
+      LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: ${LANGFUSE_S3_ACCESS_KEY_ID:?Set LANGFUSE_S3_ACCESS_KEY_ID with bucket-scoped access}
+      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${LANGFUSE_S3_SECRET_ACCESS_KEY:?Set LANGFUSE_S3_SECRET_ACCESS_KEY with bucket-scoped access}
+      LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+      LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: ${LANGFUSE_S3_BUCKET:-langfuse}
+      LANGFUSE_S3_MEDIA_UPLOAD_REGION: ${S3_REGION:-us-east-1}
+      LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: ${LANGFUSE_S3_ACCESS_KEY_ID:?Set LANGFUSE_S3_ACCESS_KEY_ID with bucket-scoped access}
+      LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${LANGFUSE_S3_SECRET_ACCESS_KEY:?Set LANGFUSE_S3_SECRET_ACCESS_KEY with bucket-scoped access}
+      LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: langfuse-worker
+      environment: production
+
+  langfuse-web:
+    image: langfuse/langfuse:3.114.0
+    container_name: ai20k_langfuse_prod
+    restart: always
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-bootstrap:
+        condition: service_completed_successfully
+      langfuse-worker:
+        condition: service_started
+    environment:
+      NEXTAUTH_URL: https://${LANGFUSE_DOMAIN:?Set LANGFUSE_DOMAIN for production}
+      DATABASE_URL: postgresql://${LANGFUSE_POSTGRES_USER:?Set LANGFUSE_POSTGRES_USER for production}:${LANGFUSE_POSTGRES_PASSWORD:?Set LANGFUSE_POSTGRES_PASSWORD for production}@langfuse-db:5432/${LANGFUSE_POSTGRES_DB:-langfuse}
+      SALT: ${LANGFUSE_SALT:?Set LANGFUSE_SALT for production}
+      ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY:?Set LANGFUSE_ENCRYPTION_KEY for production}
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:?Set LANGFUSE_NEXTAUTH_SECRET for production}
+      TELEMETRY_ENABLED: "false"
+      LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+      CLICKHOUSE_MIGRATION_URL: clickhouse://${CLICKHOUSE_USER:?Set CLICKHOUSE_USER for production}:${CLICKHOUSE_PASSWORD:?Set CLICKHOUSE_PASSWORD for production}@clickhouse:9000
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:?Set CLICKHOUSE_USER for production}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?Set CLICKHOUSE_PASSWORD for production}
+      CLICKHOUSE_CLUSTER_ENABLED: "false"
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      LANGFUSE_S3_EVENT_UPLOAD_BUCKET: ${LANGFUSE_S3_BUCKET:-langfuse}
+      LANGFUSE_S3_EVENT_UPLOAD_REGION: ${S3_REGION:-us-east-1}
+      LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: ${LANGFUSE_S3_ACCESS_KEY_ID:?Set LANGFUSE_S3_ACCESS_KEY_ID with bucket-scoped access}
+      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${LANGFUSE_S3_SECRET_ACCESS_KEY:?Set LANGFUSE_S3_SECRET_ACCESS_KEY with bucket-scoped access}
+      LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+      LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: ${LANGFUSE_S3_BUCKET:-langfuse}
+      LANGFUSE_S3_MEDIA_UPLOAD_REGION: ${S3_REGION:-us-east-1}
+      LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: ${LANGFUSE_S3_ACCESS_KEY_ID:?Set LANGFUSE_S3_ACCESS_KEY_ID with bucket-scoped access}
+      LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${LANGFUSE_S3_SECRET_ACCESS_KEY:?Set LANGFUSE_S3_SECRET_ACCESS_KEY with bucket-scoped access}
+      LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+    networks:
+      - edge
+      - internal
+    labels:
+      logging: promtail
+      service: langfuse-web
+      environment: production
+
+  migration-runner:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: ai20k_migration_runner_prod
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["alembic", "upgrade", "head"]
+    environment: &backend_environment
+      ENVIRONMENT: production
+      DEBUG: "false"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:?Set POSTGRES_USER for production}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD for production}@postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB for production}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER for production}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD for production}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB for production}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      REDIS_URL: redis://redis:6379/0
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_PUBLIC_ENDPOINT_URL: ${S3_PUBLIC_ENDPOINT_URL:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Set S3_ACCESS_KEY_ID for production}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Set S3_SECRET_ACCESS_KEY for production}
+      S3_BUCKET_NAME: ${S3_BUCKET_NAME:?Set S3_BUCKET_NAME for production}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_AUTO_CREATE_BUCKET: ${S3_AUTO_CREATE_BUCKET:-false}
+      S3_STARTUP_BUCKET_CHECK: ${S3_STARTUP_BUCKET_CHECK:-true}
+      S3_STARTUP_FAIL_FAST: ${S3_STARTUP_FAIL_FAST:-true}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY for production}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_ISSUER: ${JWT_ISSUER:-}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-}
+      BACKEND_API_KEY: ${BACKEND_API_KEY:?Set BACKEND_API_KEY for production}
+      CORS_ORIGINS: ${CORS_ORIGINS:?Set CORS_ORIGINS to the production frontend origin}
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: migration-runner
+      environment: production
+
+  backend:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: ai20k_backend_prod
+    restart: always
+    depends_on:
+      migration-runner:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-bootstrap:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ready', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    environment:
+      <<: *backend_environment
+    networks:
+      - edge
+      - internal
+    labels:
+      logging: promtail
+      service: backend
+      environment: production
+
+  ai-worker:
+    build: &ai_worker_build
+      context: ./apps/ai-worker
+      dockerfile: Dockerfile
+    container_name: ai20k_ai_worker_prod
+    restart: always
+    depends_on: &ai_worker_depends_on
+      backend:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-bootstrap:
+        condition: service_completed_successfully
+      neo4j:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/readyz', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    environment: &ai_worker_environment
+      ENVIRONMENT: production
+      DEBUG: "false"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:?Set POSTGRES_USER for production}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD for production}@postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB for production}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      BACKEND_INTERNAL_API_URL: http://backend:8000
+      BACKEND_INTERNAL_API_TOKEN: ${BACKEND_API_KEY:?Set BACKEND_API_KEY for production}
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Set S3_ACCESS_KEY_ID for production}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Set S3_SECRET_ACCESS_KEY for production}
+      S3_BUCKET_NAME: ${S3_BUCKET_NAME:?Set S3_BUCKET_NAME for production}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY for production}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_ISSUER: ${JWT_ISSUER:-}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:?Set CORS_ORIGINS to the production frontend origin}
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?Set NEO4J_PASSWORD for production}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      INGEST_BASE_URL: ${INGEST_BASE_URL:?Set INGEST_BASE_URL for production RAG ingestion}
+      INGEST_API_KEY: ${INGEST_API_KEY:?Set INGEST_API_KEY for production RAG ingestion}
+      INGEST_MODEL: ${INGEST_MODEL:-gpt-4o-mini}
+      INGEST_INPUT_COST_PER_1M_TOKENS: ${INGEST_INPUT_COST_PER_1M_TOKENS:-0.75}
+      INGEST_OUTPUT_COST_PER_1M_TOKENS: ${INGEST_OUTPUT_COST_PER_1M_TOKENS:-4.50}
+      ANSWER_BASE_URL: ${ANSWER_BASE_URL:?Set ANSWER_BASE_URL for production RAG answers}
+      ANSWER_API_KEY: ${ANSWER_API_KEY:?Set ANSWER_API_KEY for production RAG answers}
+      ANSWER_MODEL: ${ANSWER_MODEL:-gpt-4o-mini}
+      ANSWER_INPUT_COST_PER_1M_TOKENS: ${ANSWER_INPUT_COST_PER_1M_TOKENS:-0.75}
+      ANSWER_OUTPUT_COST_PER_1M_TOKENS: ${ANSWER_OUTPUT_COST_PER_1M_TOKENS:-4.50}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:?Set EMBEDDING_BASE_URL for production RAG embeddings}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:?Set EMBEDDING_API_KEY for production RAG embeddings}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-large}
+      EMBEDDING_DIMENSION: ${EMBEDDING_DIMENSION:-3072}
+      EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-16}
+      EMBEDDING_INPUT_COST_PER_1M_TOKENS: ${EMBEDDING_INPUT_COST_PER_1M_TOKENS:-0.13}
+      JINA_RERANK_API_KEY: ${JINA_RERANK_API_KEY:?Set JINA_RERANK_API_KEY for production reranking}
+      JINA_RERANK_MODEL: ${JINA_RERANK_MODEL:-jina-reranker-v3}
+      JINA_RERANK_BASE_URL: ${JINA_RERANK_BASE_URL:-https://api.jina.ai/v1/rerank}
+      JINA_RERANK_TOP_N: ${JINA_RERANK_TOP_N:-8}
+      JINA_RERANK_TIMEOUT_SECONDS: ${JINA_RERANK_TIMEOUT_SECONDS:-15}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:?Set LANGFUSE_PUBLIC_KEY after creating the Langfuse project}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:?Set LANGFUSE_SECRET_KEY after creating the Langfuse project}
+      LANGFUSE_HOST: http://langfuse-web:3000
+      AGENT_RECURSION_LIMIT: ${AGENT_RECURSION_LIMIT:-30}
+      AGENT_HISTORY_MESSAGE_LIMIT: ${AGENT_HISTORY_MESSAGE_LIMIT:-20}
+      GUARDRAILS_ENABLED: ${GUARDRAILS_ENABLED:-true}
+      PII_ENTITIES: ${PII_ENTITIES:-["PHONE_NUMBER","ID_CARD","EMAIL"]}
+      TOXICITY_THRESHOLD: ${TOXICITY_THRESHOLD:-0.8}
+    networks:
+      - edge
+      - internal
+    labels:
+      logging: promtail
+      service: ai-worker
+      environment: production
+
+  ai-worker-celery:
+    build: *ai_worker_build
+    container_name: ai20k_ai_worker_celery_prod
+    restart: always
+    command: ["celery", "-A", "src.worker:app", "worker", "--loglevel=INFO", "--pool=solo"]
+    depends_on: *ai_worker_depends_on
+    healthcheck:
+      disable: true
+    environment:
+      ENVIRONMENT: production
+      DEBUG: "false"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      BACKEND_INTERNAL_API_URL: http://backend:8000
+      BACKEND_INTERNAL_API_TOKEN: ${BACKEND_API_KEY:?Set BACKEND_API_KEY for production}
+      BACKEND_CALLBACK_TIMEOUT_SECONDS: ${BACKEND_CALLBACK_TIMEOUT_SECONDS:-30}
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Set S3_ACCESS_KEY_ID for production}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Set S3_SECRET_ACCESS_KEY for production}
+      S3_BUCKET_NAME: ${S3_BUCKET_NAME:?Set S3_BUCKET_NAME for production}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      VERIFY_DOCUMENT_TIMEOUT_SECONDS: ${VERIFY_DOCUMENT_TIMEOUT_SECONDS:-150}
+      CELERY_TASK_SOFT_TIME_LIMIT_SECONDS: ${CELERY_TASK_SOFT_TIME_LIMIT_SECONDS:-300}
+      CELERY_TASK_TIME_LIMIT_SECONDS: ${CELERY_TASK_TIME_LIMIT_SECONDS:-360}
+      CELERY_TASK_MAX_RETRIES: ${CELERY_TASK_MAX_RETRIES:-3}
+      CELERY_TASK_RETRY_BACKOFF_SECONDS: ${CELERY_TASK_RETRY_BACKOFF_SECONDS:-10}
+      CELERY_JOB_STATE_TTL_SECONDS: ${CELERY_JOB_STATE_TTL_SECONDS:-86400}
+      CELERY_DLQ_KEY: ${CELERY_DLQ_KEY:-ai-worker:jobs:deadletter}
+    networks:
+      - internal
+      - ai-egress
+    labels:
+      logging: promtail
+      service: ai-worker-celery
+      environment: production
+
+  frontend:
+    build:
+      context: ./apps/frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Set NEXT_PUBLIC_API_BASE_URL to the public Caddy API route}
+        NEXT_PUBLIC_STUDENT_CHAT_API_URL: ${NEXT_PUBLIC_STUDENT_CHAT_API_URL:?Set NEXT_PUBLIC_STUDENT_CHAT_API_URL to the public Caddy AI route}
+        NEXT_PUBLIC_STUDENT_CHAT_WS_URL: ${NEXT_PUBLIC_STUDENT_CHAT_WS_URL:?Set NEXT_PUBLIC_STUDENT_CHAT_WS_URL to the public Caddy websocket route}
+        NEXT_PUBLIC_ADMIN_CHAT_API_URL: ${NEXT_PUBLIC_ADMIN_CHAT_API_URL:?Set NEXT_PUBLIC_ADMIN_CHAT_API_URL to the public Caddy admin AI route}
+        NEXT_PUBLIC_ADMIN_CHAT_WS_URL: ${NEXT_PUBLIC_ADMIN_CHAT_WS_URL:?Set NEXT_PUBLIC_ADMIN_CHAT_WS_URL to the public Caddy admin websocket route}
+    container_name: ai20k_frontend_prod
+    restart: always
+    depends_on:
+      backend:
+        condition: service_healthy
+      ai-worker:
+        condition: service_healthy
+    networks:
+      - edge
+    labels:
+      logging: promtail
+      service: frontend
+      environment: production
+
+  loki:
+    image: grafana/loki:3.4.2
+    container_name: ai20k_loki_prod
+    restart: always
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes:
+      - ./ops/loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki_data:/loki
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3100/ready || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: loki
+      environment: production
+
+  promtail:
+    image: grafana/promtail:3.4.2
+    container_name: ai20k_promtail_prod
+    restart: always
+    command: ["-config.file=/etc/promtail/promtail.yml"]
+    depends_on:
+      loki:
+        condition: service_healthy
+    volumes:
+      - ./ops/promtail/promtail.yml:/etc/promtail/promtail.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - promtail_positions:/var/lib/promtail
+    networks:
+      - internal
+    labels:
+      logging: promtail
+      service: promtail
+      environment: production
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    container_name: ai20k_grafana_prod
+    restart: always
+    depends_on:
+      loki:
+        condition: service_healthy
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?Set GRAFANA_ADMIN_USER for production}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD for production}
+      GF_SERVER_ROOT_URL: https://${GRAFANA_DOMAIN:?Set GRAFANA_DOMAIN for production}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+    networks:
+      - edge
+      - internal
+    labels:
+      logging: promtail
+      service: grafana
+      environment: production
+
+  backup-dry-run:
+    build:
+      context: ./ops/backup
+      dockerfile: Dockerfile
+    container_name: ai20k_backup_dry_run_prod
+    restart: "no"
+    command: ["dry-run"]
+    profiles:
+      - backup-dry-run
+    depends_on:
+      postgres:
+        condition: service_healthy
+      langfuse-db:
+        condition: service_healthy
+      minio-bootstrap:
+        condition: service_completed_successfully
+      neo4j:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      loki:
+        condition: service_healthy
+    environment:
+      BACKUP_TARGET: ${BACKUP_TARGET:?Set BACKUP_TARGET to an encrypted off-host backup target}
+      BACKUP_ENCRYPTION_KEY_ID: ${BACKUP_ENCRYPTION_KEY_ID:?Set BACKUP_ENCRYPTION_KEY_ID for production backups}
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB for production}
+      LANGFUSE_POSTGRES_HOST: langfuse-db
+      LANGFUSE_POSTGRES_DB: ${LANGFUSE_POSTGRES_DB:-langfuse}
+      MINIO_ENDPOINT: http://minio:9000
+      NEO4J_URI: bolt://neo4j:7687
+      CLICKHOUSE_URL: http://clickhouse:8123
+      LOKI_URL: http://loki:3100
+    volumes:
+      - minio_data:/backup-input/minio-data:ro
+      - neo4j_data:/backup-input/neo4j-data:ro
+      - langfuse_clickhouse_data:/backup-input/clickhouse-data:ro
+      - langfuse_clickhouse_logs:/backup-input/clickhouse-logs:ro
+      - loki_data:/backup-input/loki-data:ro
+      - caddy_data:/backup-input/caddy-data:ro
+      - caddy_config:/backup-input/caddy-config:ro
+      - grafana_data:/backup-input/grafana-data:ro
+    networks:
+      - internal
+      - backup-egress
+    labels:
+      logging: promtail
+      service: backup-dry-run
+      environment: production
+
+  backup:
+    build:
+      context: ./ops/backup
+      dockerfile: Dockerfile
+    container_name: ai20k_backup_prod
+    restart: "no"
+    command: ["once"]
+    profiles:
+      - backup
+    depends_on:
+      postgres:
+        condition: service_healthy
+      langfuse-db:
+        condition: service_healthy
+      minio-bootstrap:
+        condition: service_completed_successfully
+      neo4j:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      loki:
+        condition: service_healthy
+    environment:
+      BACKUP_TARGET: ${BACKUP_TARGET:?Set BACKUP_TARGET to an encrypted off-host backup target}
+      BACKUP_ENCRYPTION_KEY_ID: ${BACKUP_ENCRYPTION_KEY_ID:?Set BACKUP_ENCRYPTION_KEY_ID for production backups}
+      RESTIC_PASSWORD: ${RESTIC_PASSWORD:?Set RESTIC_PASSWORD for encrypted backups}
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB for production}
+      PGUSER: ${POSTGRES_USER:?Set POSTGRES_USER for production}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD for production}
+      LANGFUSE_POSTGRES_HOST: langfuse-db
+      LANGFUSE_POSTGRES_DB: ${LANGFUSE_POSTGRES_DB:-langfuse}
+      LANGFUSE_PGUSER: ${LANGFUSE_POSTGRES_USER:?Set LANGFUSE_POSTGRES_USER for production}
+      LANGFUSE_PGPASSWORD: ${LANGFUSE_POSTGRES_PASSWORD:?Set LANGFUSE_POSTGRES_PASSWORD for production}
+      MINIO_ENDPOINT: http://minio:9000
+      NEO4J_URI: bolt://neo4j:7687
+      CLICKHOUSE_URL: http://clickhouse:8123
+      LOKI_URL: http://loki:3100
+    volumes:
+      - minio_data:/backup-input/minio-data:ro
+      - neo4j_data:/backup-input/neo4j-data:ro
+      - langfuse_clickhouse_data:/backup-input/clickhouse-data:ro
+      - langfuse_clickhouse_logs:/backup-input/clickhouse-logs:ro
+      - loki_data:/backup-input/loki-data:ro
+      - caddy_data:/backup-input/caddy-data:ro
+      - caddy_config:/backup-input/caddy-config:ro
+      - grafana_data:/backup-input/grafana-data:ro
+      - backup_work:/backup-work
+    networks:
+      - internal
+      - backup-egress
+    labels:
+      logging: promtail
+      service: backup
+      environment: production
+
+networks:
+  edge:
+  internal:
+    internal: true
+  ai-egress:
+  backup-egress:
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+  neo4j_data:
+  langfuse_db_data:
+  langfuse_clickhouse_data:
+  langfuse_clickhouse_logs:
+  caddy_data:
+  caddy_config:
+  loki_data:
+  grafana_data:
+  promtail_positions:
+  backup_work:

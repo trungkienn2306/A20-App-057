@@ -1,0 +1,9 @@
+# rails/pii.co — Block user sending PII (student_agent)
+define bot refuse pii
+  "Vui lòng không gửi thông tin cá nhân (CMND, SĐT, email) qua chat. Tôi chỉ cần mã số sinh viên để tra cứu."
+
+define subflow check pii input
+  $message = $user_message.lower()
+  if "cmnd" in $message or "cccd" in $message or "số điện thoại" in $message or "điện thoại" in $message or "email" in $message or "phone number" in $message
+    bot refuse pii
+    stop

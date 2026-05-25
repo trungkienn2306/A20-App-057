@@ -1,0 +1,21 @@
+{
+  "source_pdf": "apps\\ai-worker\\data\\student-form-data\\Mau-don-xin-xac-nhan-nhan-than_MGHP_ND238.pdf",
+  "generated_at": "2026-05-03T16:59:15.586803+00:00",
+  "pages": [
+    {
+      "page_number": 1,
+      "extraction_mode": "pypdf_layout",
+      "ocr_used": false,
+      "ocr_available": false,
+      "raw_chars": 1610
+    }
+  ],
+  "outputs": {
+    "raw_md": "apps\\ai-worker\\data\\student-form-data-raw\\Mau-don-xin-xac-nhan-nhan-than_MGHP_ND238.raw.md",
+    "clean_md": "apps\\ai-worker\\data\\student-form-data-clean\\Mau-don-xin-xac-nhan-nhan-than_MGHP_ND238.clean.md",
+    "schema_json": "apps\\ai-worker\\data\\student-form-data-schema\\Mau-don-xin-xac-nhan-nhan-than_MGHP_ND238.schema.json"
+  },
+  "warnings": [
+    "OCR fallback unavailable in current environment"
+  ]
+}

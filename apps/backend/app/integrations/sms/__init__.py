@@ -1,0 +1,1 @@
+"""SMS notification adapter package."""

@@ -1,0 +1,42 @@
+{
+  "form_title": "Phieu thanh toan",
+  "recipient": "",
+  "fields": [
+    {
+      "key": "full_name",
+      "label": "Họ và tên",
+      "type": "text",
+      "required": true,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "student_code",
+      "label": "Mã số HV",
+      "type": "text",
+      "required": true,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "birth_date",
+      "label": "Ngày sinh",
+      "type": "date",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "class_name",
+      "label": "Lớp",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    }
+  ],
+  "signature_block": {
+    "location_date_line": true,
+    "signer_label": "Người làm đơn"
+  }
+}

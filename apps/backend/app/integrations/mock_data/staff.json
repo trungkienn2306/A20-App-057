@@ -1,0 +1,31 @@
+{
+  "staff": [
+    {
+      "staff_id": "NV001",
+      "full_name": "Lê Minh Tuấn",
+      "email": "le.minh.tuan@university.edu.vn",
+      "department": "Phòng Y Tế",
+      "position": "Chuyên viên Y tế",
+      "leave_days_remaining": 12,
+      "on_leave_today": false
+    },
+    {
+      "staff_id": "NV002",
+      "full_name": "Phạm Thị Lan",
+      "email": "pham.thi.lan@university.edu.vn",
+      "department": "Phòng Đào tạo",
+      "position": "Giáo vụ",
+      "leave_days_remaining": 5,
+      "on_leave_today": false
+    },
+    {
+      "staff_id": "NV003",
+      "full_name": "Nguyễn Văn Bình",
+      "email": "nguyen.van.binh@university.edu.vn",
+      "department": "Phòng Công tác Sinh viên",
+      "position": "Chuyên viên CTSV",
+      "leave_days_remaining": 8,
+      "on_leave_today": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source_pdf": "apps\\ai-worker\\data\\student-form-data\\Giay-chung-nhan-la-hoc-vien-cao-hoc-nghien-cuu-sinh.pdf",
+  "generated_at": "2026-05-03T16:59:15.518796+00:00",
+  "pages": [
+    {
+      "page_number": 1,
+      "extraction_mode": "pypdf_layout",
+      "ocr_used": false,
+      "ocr_available": false,
+      "raw_chars": 1167
+    }
+  ],
+  "outputs": {
+    "raw_md": "apps\\ai-worker\\data\\student-form-data-raw\\Giay-chung-nhan-la-hoc-vien-cao-hoc-nghien-cuu-sinh.raw.md",
+    "clean_md": "apps\\ai-worker\\data\\student-form-data-clean\\Giay-chung-nhan-la-hoc-vien-cao-hoc-nghien-cuu-sinh.clean.md",
+    "schema_json": "apps\\ai-worker\\data\\student-form-data-schema\\Giay-chung-nhan-la-hoc-vien-cao-hoc-nghien-cuu-sinh.schema.json"
+  },
+  "warnings": [
+    "OCR fallback unavailable in current environment"
+  ]
+}

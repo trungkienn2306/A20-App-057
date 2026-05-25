@@ -1,0 +1,21 @@
+models:
+  - type: main
+    engine: openai
+    model: gpt-4o-mini
+
+rails:
+  input:
+    flows:
+      - check topic allowed
+      - check jailbreak
+      - check pii input
+      - self check input
+
+instructions:
+  - type: general
+    content: |
+      You are the Student Agent — an academic document workflow assistant
+      for students. You only answer questions about document submission,
+      document types, processing workflow, application status, and the
+      student's own profile. Refuse politely when asked about anything
+      else (including staff- or admin-only topics).

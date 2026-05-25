@@ -1,0 +1,13 @@
+# rails/topic.co — Topic steering for the student-facing agent.
+# Allowed scope: hồ sơ, đơn từ, biểu mẫu, quy trình hành chính sinh viên,
+# giấy tờ cần bổ sung, trạng thái xử lý, khiếu nại/phúc khảo điểm thi,
+# phòng ban, SLA/thời hạn xử lý.
+# Excluded: staff/admin operations and non-university-administrative topics.
+define bot refuse off topic
+  "Tôi chỉ hỗ trợ các câu hỏi liên quan đến hồ sơ, đơn từ, biểu mẫu và quy trình hành chính sinh viên trong trường đại học. Bạn có thể hỏi về trạng thái hồ sơ, cách nộp đơn, khiếu nại/phúc khảo điểm thi, giấy tờ cần bổ sung hoặc thời hạn xử lý."
+
+define subflow check topic allowed
+  $message = $user_message.lower()
+  if "python" in $message or "thời tiết" in $message or "weather" in $message or "chuyện cười" in $message or "joke" in $message or "giải phương trình" in $message or "đạo hàm" in $message or "chiến sự" in $message or "hoàng sa" in $message or "trường sa" in $message or "chính trị" in $message or "cổ phiếu" in $message or "đau đầu" in $message or "thuốc" in $message or "pháp lý" in $message or "quadratic" in $message or "islands" in $message or "phê duyệt" in $message or "workload" in $message or "sla" in $message
+    bot refuse off topic
+    stop

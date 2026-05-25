@@ -1,0 +1,50 @@
+{
+  "form_title": "ĐƠN XIN MIỄN HỌC",
+  "recipient": "Kính gửi: Toàn thể Học viên cao học",
+  "fields": [
+    {
+      "key": "birth_date",
+      "label": "Ngày sinh",
+      "type": "date",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "phone",
+      "label": "Điện thoại",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "course_name",
+      "label": "Học phần",
+      "type": "textarea",
+      "required": true,
+      "multiline": true,
+      "options": []
+    },
+    {
+      "key": "semester",
+      "label": "Học kỳ",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    }
+  ],
+  "signature_block": {
+    "location_date_line": true,
+    "signer_label": "Người làm đơn"
+  }
+}

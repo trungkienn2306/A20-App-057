@@ -1,0 +1,201 @@
+id,question,category
+1,Sinh viên đang trong diện hỗ trợ chi phí học tập nhưng bị buộc thôi học giữa chừng thì có còn được tiếp tục hưởng không?,Hỗ trợ chi phí học tập
+2,Nếu giấy chứng nhận hộ nghèo hết hạn thì tôi còn được hưởng hỗ trợ chi phí học tập không?,Hỗ trợ chi phí học tập
+3,Sinh viên dân tộc thiểu số nhưng không thuộc hộ nghèo thì có được hỗ trợ chi phí học tập không?,Hỗ trợ chi phí học tập
+4,Trường hợp sinh viên không học đủ 10 tháng trong năm thì mức hỗ trợ chi phí học tập được tính như thế nào?,Hỗ trợ chi phí học tập
+5,Thời gian xét và cấp kinh phí hỗ trợ học tập cho sinh viên dân tộc thiểu số thuộc hộ nghèo bắt đầu từ tháng nào?,Hỗ trợ chi phí học tập
+6,Đơn đề nghị hỗ trợ chi phí học tập theo mẫu có thể tải về từ đâu?,Hỗ trợ chi phí học tập
+7,Tôi là sinh viên dân tộc thiểu số thuộc hộ nghèo thì vừa được miễn học phí vừa có thể nhận hỗ trợ chi phí học tập không?,Hỗ trợ chi phí học tập
+8,Sinh viên dân tộc thiểu số rất ít người phải nộp hồ sơ hỗ trợ chi phí học tập mấy lần trong toàn khóa?,Hỗ trợ chi phí học tập
+9,Hỗ trợ chi phí học tập được chi trả trực tiếp bằng tiền mặt hay chuyển qua tài khoản ngân hàng?,Hỗ trợ chi phí học tập
+10,Ngoài đơn và giấy chứng nhận hộ nghèo thì sinh viên tái nộp hồ sơ học kì sau có cần thêm giấy tờ nào không?,Hỗ trợ chi phí học tập
+11,Sau khi được miễn giảm học phí thì tôi có phải nộp phần học phí còn lại không và tra cứu số tiền đó ở đâu?,Miễn giảm học phí
+12,Sinh viên mồ côi cả cha lẫn mẹ từ 16 đến 22 tuổi học văn bằng thứ nhất thì được miễn bao nhiêu phần trăm học phí?,Miễn giảm học phí
+13,Ngành CN10 và CN11 khóa QH-2024 áp dụng định mức học phí chuẩn hay định mức kinh tế kỹ thuật?,Miễn giảm học phí
+14,Ngành nào của khóa QH-2025 thuộc chương trình đào tạo theo định mức chuẩn?,Miễn giảm học phí
+15,Hồ sơ miễn giảm học phí nộp một lần cho toàn khóa thì các học kì sau tôi cần bổ sung những giấy tờ gì?,Miễn giảm học phí
+16,Sinh viên khuyết tật cần chuẩn bị những giấy tờ gì để xin miễn 100% học phí?,Miễn giảm học phí
+17,Tôi muốn xin giảm 70% học phí vì đang sống ở xã khu vực III thì cần giấy xác nhận của cơ quan nào?,Miễn giảm học phí
+18,Sinh viên con của người có công cách mạng cần xác nhận mối quan hệ với người có công theo mẫu nào?,Miễn giảm học phí
+19,Nếu không đăng ký link online đúng hạn thì hồ sơ miễn giảm học phí có được chấp nhận không?,Miễn giảm học phí
+20,Thời gian hiệu lực của giấy chứng nhận hộ nghèo ảnh hưởng đến việc hưởng miễn giảm học phí như thế nào?,Miễn giảm học phí
+21,Sinh viên tàn tật cần suy giảm khả năng lao động tối thiểu bao nhiêu phần trăm để đủ điều kiện nhận trợ cấp xã hội?,Trợ cấp xã hội
+22,Giấy xác nhận mồ côi cả cha lẫn mẹ để nhận trợ cấp xã hội do cơ quan nào cấp?,Trợ cấp xã hội
+23,Sinh viên vùng cao cần giấy chứng nhận của cơ quan nào để xác nhận điều kiện cư trú khi xin trợ cấp xã hội?,Trợ cấp xã hội
+24,Tôi là sinh viên hộ nghèo nhưng điểm rèn luyện chỉ đạt loại Khá thì có đủ điều kiện nhận trợ cấp vượt khó không?,Trợ cấp xã hội
+25,Khi làm hồ sơ nhận trợ cấp xã hội diện vượt khó thì cần nộp bảng điểm của học kì nào?,Trợ cấp xã hội
+26,Tôi là sinh viên hộ cận nghèo thì có được nhận trợ cấp xã hội diện sinh viên vượt khó không?,Trợ cấp xã hội
+27,Trợ cấp xã hội được cấp theo từng tháng hay gộp một lần cho cả học kì?,Trợ cấp xã hội
+28,Sinh viên vùng cao cần có hộ khẩu thường trú tại vùng đó từ bao nhiêu năm trở lên mới đủ điều kiện nhận trợ cấp xã hội?,Trợ cấp xã hội
+29,Hồ sơ xin trợ cấp xã hội dành cho sinh viên vùng cao bao gồm những giấy tờ gì?,Trợ cấp xã hội
+30,Giấy xác nhận của UBND xã để xin trợ cấp vùng cao cần xác nhận mấy nội dung và là những nội dung gì?,Trợ cấp xã hội
+31,Nếu tôi bị ốm đột xuất ngay ngày thi thì có thể nộp đơn hoãn thi sau ngày thi không?,Hoãn thi và xem lại bài thi
+32,Đơn hoãn thi cần đính kèm những loại minh chứng gì tùy theo từng lý do?,Hoãn thi và xem lại bài thi
+33,Sau khi được hoãn thi thì tôi được thi bù vào thời điểm nào?,Hoãn thi và xem lại bài thi
+34,Phòng nào thông báo kết quả xem lại bài thi và thông báo bằng hình thức nào?,Hoãn thi và xem lại bài thi
+35,Kết quả xem lại bài thi có được cập nhật trực tiếp trên Studenthub không?,Hoãn thi và xem lại bài thi
+36,Trước khi làm thủ tục nghỉ học có thời hạn tôi cần trả sách thư viện ở tòa nhà nào?,Nghỉ học và thôi học
+37,Sinh viên xin nghỉ học để tham gia nghĩa vụ quân sự cần nộp thêm giấy tờ gì so với trường hợp nghỉ thông thường?,Nghỉ học và thôi học
+38,Nếu còn nợ học phí thì có làm được thủ tục nghỉ học có thời hạn luôn hay phải nộp hết học phí trước?,Nghỉ học và thôi học
+39,Khi xin thôi học tôi có được rút lại hồ sơ nhập trường không và nhận ở đâu?,Nghỉ học và thôi học
+40,Phụ huynh có cần ký vào đơn xin nghỉ học có thời hạn không?,Nghỉ học và thôi học
+41,Sinh viên xin nghỉ điều trị bệnh cần giấy chỉ định của bác sĩ có điều kiện gì đặc biệt?,Nghỉ học và thôi học
+42,Sau khi hồ sơ thôi học được chấp thuận thì mất bao lâu để nhận quyết định tại phòng 107-G2?,Nghỉ học và thôi học
+43,Đơn xin đi nước ngoài cần kèm theo những tài liệu gì ngoài đơn chính?,Đi nước ngoài
+44,Thời gian tối đa để nhà trường giải quyết thủ tục xin đi nước ngoài là bao nhiêu ngày làm việc?,Đi nước ngoài
+45,Báo cáo sau chuyến đi nước ngoài cần nộp bao nhiêu bản và nộp tại những đâu?,Đi nước ngoài
+46,Sau khi về nước thì tôi có bao nhiêu ngày để nộp báo cáo chuyến đi nước ngoài?,Đi nước ngoài
+47,Khi làm thủ tục cấp lại thẻ sinh viên cần cập nhật những thông tin gì trên Studenthub trước khi tạo yêu cầu?,Thẻ sinh viên
+48,Khi làm thẻ sinh viên tích hợp tài khoản BIDV thì phải đến chi nhánh BIDV nào để nộp tờ khai?,Thẻ sinh viên
+49,Học viên cao học làm mất thẻ trước khi làm thủ tục bảo vệ luận văn thì cần làm giấy tờ gì?,Thẻ sinh viên
+50,Thủ tục xin vào ký túc xá Mỹ Đình bao gồm những bước nào và nhận kết quả ở đâu?,Ký túc xá
+51,Khi đến nhận phiếu xin vào KTX tôi cần mang theo bao nhiêu ảnh và kích thước ảnh là bao nhiêu?,Ký túc xá
+52,Xin giấy xác nhận điểm rèn luyện thì nhận kết quả sau bao nhiêu ngày làm việc?,Điểm rèn luyện
+53,Xin giấy chứng nhận tốt nghiệp tạm thời cần có điều kiện gì mới được nộp yêu cầu?,Giấy xác nhận và bảng điểm
+54,Giấy chứng nhận tốt nghiệp tạm thời nhận kết quả vào những ngày nào trong tuần và từ mấy giờ?,Giấy xác nhận và bảng điểm
+55,Giấy chứng nhận còn nợ môn học thì nhận kết quả vào những ngày nào trong tuần?,Giấy xác nhận và bảng điểm
+56,Khi xin giấy xác nhận sinh viên để xin visa thì cần chọn loại giấy xác nhận nào trên Studenthub?,Giấy xác nhận và bảng điểm
+57,Đơn đăng ký điều chỉnh môn học nộp tại phòng nào và phải nộp trong thời hạn thông báo nào?,Điều chỉnh môn học
+58,Tôi muốn đổi lớp học phần sang ca khác thì cần làm đơn điều chỉnh môn học như thế nào?,Điều chỉnh môn học
+59,Sinh viên muốn xin nộp học phí muộn thì cần làm đơn theo mẫu nào?,Nộp học phí muộn
+60,Đơn xin nộp học phí muộn cần có xác nhận của những ai ngoài cam kết của bản thân sinh viên?,Nộp học phí muộn
+61,Thông báo về kế hoạch thu học phí thường được đưa ra vào tuần thứ mấy của học kì?,Nộp học phí muộn
+62,Đơn xin nộp học phí muộn có thể gửi qua email không và nếu có thì gửi đến địa chỉ nào?,Nộp học phí muộn
+63,Trước khi xin xác nhận để vay vốn ngân hàng CSXH cần cập nhật những thông tin gì trên Studenthub?,Vay vốn ngân hàng
+64,Thủ tục xin xác nhận vay vốn ngân hàng CSXH nhận kết quả sau bao nhiêu ngày và tại phòng nào?,Vay vốn ngân hàng
+65,Học viên cao học muốn xin giấy chứng nhận đang theo học thì dùng biểu mẫu nào?,Học viên cao học và nghiên cứu sinh
+66,Học viên cao học muốn xin thôi học thì nộp hồ sơ tại phòng nào?,Học viên cao học và nghiên cứu sinh
+67,Học viên cao học xin nghỉ học có thời hạn cần nộp bảng điểm kèm theo trong trường hợp nào?,Học viên cao học và nghiên cứu sinh
+68,Học viên cao học muốn xin đổi chuyên ngành đào tạo thì cần làm đơn theo mẫu nào?,Học viên cao học và nghiên cứu sinh
+69,Học viên cao học muốn xin miễn học môn ngoại ngữ thì cần làm đơn gì?,Học viên cao học và nghiên cứu sinh
+70,Phiếu thanh toán khi xin thôi học dành cho học viên cao học cần nộp ở đâu?,Học viên cao học và nghiên cứu sinh
+71,Phòng Công tác sinh viên tại P.107-G2 và P.210-G2 phụ trách những thủ tục khác nhau như thế nào?,Thủ tục hành chính
+72,Các thủ tục hành chính nào của sinh viên có thể thực hiện hoàn toàn trực tuyến qua cổng Studenthub?,Thủ tục hành chính
+73,Khi nộp hồ sơ trực tuyến qua Studenthub thì cần scan hay có thể chụp ảnh thường bằng điện thoại?,Thủ tục hành chính
+74,Tôi đang nghỉ học có thời hạn muốn quay lại học thì phải nộp đơn trước ngày hết hạn nghỉ tối thiểu bao nhiêu ngày làm việc?,Thủ tục hành chính
+75,Đơn xin miễn học và công nhận điểm tiếng Anh cần kèm những minh chứng gì khi nộp?,Miễn học ngoại ngữ
+76,Tôi có chứng chỉ IELTS 6.5 thì có đủ điều kiện xin miễn học tiếng Anh cơ bản không?,Miễn học ngoại ngữ
+77,Đơn xin miễn học tiếng Anh cơ bản nộp tại phòng nào trong trường?,Miễn học ngoại ngữ
+78,Làm vé tháng xe buýt sinh viên thì cần đến phòng nào để đóng dấu xác nhận?,Thủ tục hành chính
+79,Tôi cần xin bảng điểm để nộp đơn xin việc thì phải đăng ký như thế nào và nhận kết quả sau bao lâu?,Giấy xác nhận và bảng điểm
+80,Các biểu mẫu đơn từ của trường có thể tải về ở đâu ngoài website uet.edu.vn?,Thủ tục hành chính
+81,1 tín chỉ tương đương bao nhiêu tiết học trên lớp vậy?,Tín chỉ và học phần
+82,Điểm môn Giáo dục thể chất và GDQP có được tính vào GPA của tôi không?,Tín chỉ và học phần
+83,Học phần bắt buộc và học phần tự chọn có điều kiện khác nhau như thế nào?,Tín chỉ và học phần
+84,Học phần tiên quyết là gì? Tôi có thể học cùng lúc với học phần tiên quyết không?,Tín chỉ và học phần
+85,Học phần thực tập/trải nghiệm thực tế thường có bao nhiêu tín chỉ?,Tín chỉ và học phần
+86,"Đề cương chi tiết học phần cần có những mục gì, tôi tra ở đâu?",Tín chỉ và học phần
+87,Ai có quyền thẩm định và duyệt các học phần trong ngân hàng học phần của trường?,Tín chỉ và học phần
+88,Một học phần thông thường có tối thiểu và tối đa bao nhiêu tín chỉ?,Tín chỉ và học phần
+89,Trường mình có những loại chương trình đào tạo nào vậy?,Chương trình đào tạo
+90,Chương trình chuẩn cần tối thiểu bao nhiêu tín chỉ mới được xét tốt nghiệp?,Chương trình đào tạo
+91,Chương trình tài năng cần tích lũy tối thiểu bao nhiêu tín chỉ?,Chương trình đào tạo
+92,Chuẩn đầu ra của chương trình đào tạo gồm những tiêu chí gì?,Chương trình đào tạo
+93,Để tốt nghiệp tôi cần đạt trình độ ngoại ngữ bậc mấy theo Khung 6 bậc?,Chương trình đào tạo
+94,Môn học online chiếm tối đa bao nhiêu phần trăm trong một học kỳ là hợp lệ?,Chương trình đào tạo
+95,Sinh viên năm nhất hệ chuẩn đăng ký được tối đa bao nhiêu tín chỉ mỗi năm?,Chương trình đào tạo
+96,Học đến năm tư chương trình chất lượng cao tôi phải tích lũy được bao nhiêu tín chỉ?,Chương trình đào tạo
+97,Nếu tôi không đáp ứng yêu cầu của chương trình tài năng thì sẽ bị chuyển xuống chương trình gì?,Chương trình đào tạo
+98,Chương trình liên kết với nước ngoài cùng cấp bằng được quy định ở đâu trong Quy chế?,Chương trình đào tạo
+99,Một năm học có mấy học kỳ chính và mấy học kỳ phụ?,Học kỳ và thời gian học
+100,Học kỳ chính kéo dài tối thiểu bao nhiêu tuần học và bao nhiêu tuần thi?,Học kỳ và thời gian học
+101,Khung giờ học hợp lệ trong ngày là từ mấy giờ đến mấy giờ?,Học kỳ và thời gian học
+102,Thời khóa biểu phải được thông báo cho sinh viên chậm nhất bao lâu trước khi khai giảng?,Học kỳ và thời gian học
+103,Kế hoạch đào tạo năm học phải nộp lên ĐHQGHN trước ngày nào?,Học kỳ và thời gian học
+104,"Tôi bị điểm D môn Giải tích 2, tôi có bắt buộc phải đăng ký học lại không?",Đăng ký học phần
+105,"Tôi đang có điểm C+ môn Lập trình, tôi có được đăng ký học lại để cải thiện điểm không?",Đăng ký học phần
+106,"Sau khi đăng ký học phần xong, nhà trường thông báo kết quả cho tôi bằng cách nào?",Đăng ký học phần
+107,"Tôi đã đăng ký học phần nhưng quên nộp học phí đúng hạn, điều gì sẽ xảy ra?",Đăng ký học phần
+108,Tôi muốn rút bớt một môn đã đăng ký thì cần đáp ứng điều kiện gì?,Rút học phần
+109,Nếu tôi rút môn học giữa chừng thì học phí đã đóng có được hoàn lại không?,Rút học phần
+110,Ai là người ký duyệt cho tôi rút học phần đã đăng ký?,Rút học phần
+111,Tôi bị khuyết tật thì có được miễn học GDQP-AN không và cần giấy tờ gì?,Miễn học GDQP và thể chất
+112,Học phần GDQP-AN cần đạt tối thiểu bao nhiêu điểm mới được xét miễn?,Miễn học GDQP và thể chất
+113,Sinh viên nước ngoài học tại UET có phải học GDQP-AN không?,Miễn học GDQP và thể chất
+114,Tôi đang học văn bằng hai thì có được nhận học bổng chính sách không?,Văn bằng thứ hai
+115,Điều kiện để được xét học văn bằng hai tại ĐHQGHN là gì?,Văn bằng thứ hai
+116,Ai là người quyết định tôi có được học văn bằng hai hay không?,Văn bằng thứ hai
+117,Tôi muốn chuyển ngành thì cần tích lũy tối thiểu bao nhiêu tín chỉ mới được nộp đơn?,Chuyển ngành
+118,Tôi đang bị cảnh cáo kỷ luật thì có được chuyển ngành không?,Chuyển ngành
+119,Thủ tục xin chuyển ngành nộp tại khoa hay phòng ban nào của trường?,Chuyển ngành
+120,Tôi muốn chuyển sang trường khác thì có giới hạn về thời gian học tại UET không?,Chuyển trường
+121,Tôi đang bị đình chỉ học thì có được nộp đơn xin chuyển trường không?,Chuyển trường
+122,Trường hợp đặc biệt khi chuyển trường thì tôi cần báo cáo lên ai để được xét?,Chuyển trường
+123,Tôi muốn tham gia nghiên cứu khoa học thì trường có những hình thức tổ chức nào?,Nghiên cứu khoa học sinh viên
+124,Tôi đoạt giải nhất NCKH cấp ĐHQGHN thì được cộng thêm bao nhiêu điểm vào GPA?,Nghiên cứu khoa học sinh viên
+125,Đoạt giải ba NCKH cấp đơn vị thì được cộng bao nhiêu điểm thưởng?,Nghiên cứu khoa học sinh viên
+126,Tôi và 3 bạn cùng làm đề tài NCKH đoạt giải nhất cấp ĐHQGHN thì mỗi người được cộng bao nhiêu điểm?,Nghiên cứu khoa học sinh viên
+127,Giải nhì NCKH cấp ĐHQGHN và Bộ GD&ĐT thì được cộng bao nhiêu điểm thưởng vào GPA?,Nghiên cứu khoa học sinh viên
+128,Hội nghị NCKH sinh viên cấp khoa/viện do ai tổ chức và phụ trách?,Nghiên cứu khoa học sinh viên
+129,Lần đầu tôi bị bắt mang tài liệu vào phòng thi thì bị xử lý như thế nào?,Kỷ luật và vi phạm thi cử
+130,Nếu tôi vi phạm gian lận thi cử lần thứ ba thì bị đuổi học không?,Kỷ luật và vi phạm thi cử
+131,Tôi vi phạm gian lận lần hai thì bị đình chỉ học bao lâu?,Kỷ luật và vi phạm thi cử
+132,Những hành vi nào trong phòng thi bị coi là gian lận và dẫn đến lập biên bản?,Kỷ luật và vi phạm thi cử
+133,Tôi nộp bài thi hộ bạn thì bị xử lý như thế nào?,Kỷ luật và vi phạm thi cử
+134,"Tôi quên nộp học phí, các môn đã đăng ký có bị hủy không?",Kỷ luật và vi phạm thi cử
+135,Thi xong bao nhiêu ngày thì tôi có thể xem điểm học phần trên hệ thống?,Quyền lợi sinh viên
+136,Nếu quyền lợi của tôi bị vi phạm thì tôi khiếu nại đến cơ quan nào?,Quyền lợi sinh viên
+137,Tôi được hưởng những quyền lợi tài chính nào khi học tại ĐHQGHN?,Quyền lợi sinh viên
+138,Kết quả học tập của tôi sẽ được thông báo qua kênh nào sau kỳ thi?,Quyền lợi sinh viên
+139,Điểm thi cuối kỳ chiếm tối thiểu bao nhiêu phần trăm trong điểm học phần?,Kiểm tra và thi học phần
+140,Điểm thi cuối kỳ tối đa được tính bao nhiêu phần trăm trong điểm học phần?,Kiểm tra và thi học phần
+141,Lịch thi cuối kỳ phải thông báo trước bao nhiêu tuần?,Kiểm tra và thi học phần
+142,Tôi đã nghỉ quá bao nhiêu phần trăm số buổi thì bị cấm thi cuối kỳ?,Kiểm tra và thi học phần
+143,Giảng viên có thể dùng những hình thức nào để đánh giá học phần theo Quy chế?,Kiểm tra và thi học phần
+144,"Ngoài việc đi học đủ buổi, tôi cần đáp ứng điều kiện gì để được thi cuối kỳ?",Kiểm tra và thi học phần
+145,Tôi vắng thi không có lý do thì điểm môn đó ghi là gì trong bảng điểm?,Kiểm tra và thi học phần
+146,Tôi học lại một môn thì điểm cũ hay điểm mới được lấy để tính GPA?,Kiểm tra và thi học phần
+147,"Tôi được 8,5 điểm một môn thì quy ra điểm chữ là gì và hệ 4 là bao nhiêu?",Thang điểm và quy đổi
+148,"Điểm 7,5 trên thang 10 tương ứng với điểm chữ nào và điểm hệ 4 là bao nhiêu?",Thang điểm và quy đổi
+149,"Tôi bị dưới 4,0 điểm thì môn đó ký hiệu là gì và có ý nghĩa gì?",Thang điểm và quy đổi
+150,"Tôi được 5,2 điểm thì là điểm chữ gì và hệ 4 là bao nhiêu?",Thang điểm và quy đổi
+151,"Tôi được 6,7 điểm thì là điểm chữ gì và hệ 4 là bao nhiêu?",Thang điểm và quy đổi
+152,Muốn đạt điểm A+ thì tôi cần đạt tối thiểu bao nhiêu điểm trên thang 10?,Thang điểm và quy đổi
+153,Môn Thể dục và GDQP có được đưa vào tính GPA của tôi không?,Thang điểm và quy đổi
+154,GPA của tôi được tính theo công thức nào?,Điểm trung bình và học lực
+155,GPA tích lũy bao nhiêu thì được xếp loại học lực Xuất sắc?,Điểm trung bình và học lực
+156,GPA tích lũy bao nhiêu thì được xếp loại học lực Giỏi?,Điểm trung bình và học lực
+157,GPA tích lũy bao nhiêu thì được xếp loại học lực Khá?,Điểm trung bình và học lực
+158,GPA tích lũy bao nhiêu thì được xếp loại học lực Trung bình?,Điểm trung bình và học lực
+159,"Tôi học lại một môn và được điểm cao hơn, GPA sẽ được tính theo điểm nào?",Điểm trung bình và học lực
+160,Điểm thưởng từ giải NCKH được cộng vào GPA theo cơ chế như thế nào?,Điểm trung bình và học lực
+161,"Tổng tín chỉ trượt toàn khóa của tôi là 25, tôi có bị đuổi học không?",Xử lý học vụ
+162,GPA tích lũy của tôi đang ở mức nào thì sẽ bị buộc thôi học?,Xử lý học vụ
+163,Trong một học kỳ tôi vi phạm kỷ luật mấy lần thì bị buộc thôi học?,Xử lý học vụ
+164,Trước khi buộc thôi học nhà trường có thông báo cho gia đình tôi không?,Xử lý học vụ
+165,GPA tích lũy của tôi dưới bao nhiêu thì bị xử lý buộc thôi học ngay?,Xử lý học vụ
+166,Tôi bị cảnh báo học vụ thì học kỳ sau có còn được đăng ký học phần bình thường không?,Xử lý học vụ
+167,GPA tích lũy tối thiểu bao nhiêu thì tôi mới được xét tốt nghiệp?,Điều kiện tốt nghiệp
+168,Tôi đang bị đình chỉ học thì có được nộp đơn xét tốt nghiệp không?,Điều kiện tốt nghiệp
+169,Tôi chưa đạt chuẩn ngoại ngữ đầu ra thì có được xét tốt nghiệp không?,Điều kiện tốt nghiệp
+170,GPA tích lũy bao nhiêu thì tôi tốt nghiệp loại Xuất sắc?,Điều kiện tốt nghiệp
+171,GPA tích lũy bao nhiêu thì tốt nghiệp loại Giỏi?,Điều kiện tốt nghiệp
+172,GPA tích lũy bao nhiêu thì tốt nghiệp loại Khá?,Điều kiện tốt nghiệp
+173,Tôi học quá thời gian tối đa mà vẫn chưa đủ điều kiện tốt nghiệp thì sẽ bị xử lý như thế nào?,Điều kiện tốt nghiệp
+174,Tôi có đề tài NCKH xuất sắc thì có thể được tốt nghiệp loại đặc biệt nào không?,Điều kiện tốt nghiệp
+175,Chương trình chuẩn cho phép tôi học tối đa bao nhiêu năm mới phải tốt nghiệp?,Thời gian đào tạo
+176,"Tôi đang học năm 5 hệ chuẩn mà chưa đủ tín chỉ, tôi còn được tiếp tục học không?",Thời gian đào tạo
+177,Hệ chuẩn tối đa được học bao nhiêu năm theo Quy chế của ĐHQGHN?,Thời gian đào tạo
+178,Ai là người ký quyết định công nhận tốt nghiệp cho tôi và hội đồng xét tốt nghiệp do ai lập?,Xét và cấp bằng tốt nghiệp
+179,Bằng tốt nghiệp đại học của tôi do cơ quan nào cấp phôi và quản lý?,Xét và cấp bằng tốt nghiệp
+180,Giảng viên dạy tôi có được ngồi trong hội đồng xét tốt nghiệp của tôi không?,Xét và cấp bằng tốt nghiệp
+181,Chương trình tài năng bắt buộc phải học ít nhất bao nhiêu môn bằng tiếng nước ngoài?,Chương trình tài năng và chất lượng cao
+182,Sinh viên chương trình tài năng cần đạt chứng chỉ ngoại ngữ tối thiểu bậc mấy?,Chương trình tài năng và chất lượng cao
+183,Tôi muốn chuyển từ chương trình chuẩn lên chương trình tài năng thì cần GPA bao nhiêu?,Chương trình tài năng và chất lượng cao
+184,"Đến năm thứ ba, sinh viên chương trình tài năng cần đã tích lũy bao nhiêu tín chỉ?",Chương trình tài năng và chất lượng cao
+185,"Đến cuối năm hai, sinh viên chương trình chất lượng cao cần đạt bao nhiêu tín chỉ tích lũy?",Chương trình tài năng và chất lượng cao
+186,Tôi muốn học thêm ngành phụ thì cần đáp ứng điều kiện gì để vào chương trình ngành chính ngành phụ?,Chương trình tài năng và chất lượng cao
+187,Tôi học một môn ở trường khác trong ĐHQGHN thì điểm đó có được công nhận về UET không?,Công nhận kết quả học tập
+188,"Sau khi nộp hồ sơ xin công nhận kết quả học tập chuyển đổi, tôi phải chờ bao lâu để có kết quả?",Công nhận kết quả học tập
+189,Học phần từ trường ngoài ĐHQGHN thì cần đáp ứng điều kiện gì để được công nhận tại UET?,Công nhận kết quả học tập
+190,Các môn Lý luận chính trị tại UET do trường nào trong ĐHQGHN dạy?,Phân công giảng dạy
+191,Môn Giáo dục Quốc phòng An ninh của tôi do đơn vị nào trong ĐHQGHN phụ trách?,Phân công giảng dạy
+192,Môn Tin học cơ sở trong ĐHQGHN do trường nào phụ trách dạy?,Phân công giảng dạy
+193,Môn Giáo dục thể chất trong ĐHQGHN do trung tâm nào phụ trách?,Phân công giảng dạy
+194,Quy chế 3626 áp dụng từ khóa tuyển sinh năm nào?,Hiệu lực Quy chế
+195,Các quy định cũ mâu thuẫn với Quy chế 3626 thì có còn hiệu lực không?,Hiệu lực Quy chế
+196,Tình huống của tôi không có trong Quy chế thì tôi phải làm gì?,Hiệu lực Quy chế
+197,Cố vấn học tập của tôi có nhiệm vụ hỗ trợ tôi những gì trong quá trình học?,Cố vấn học tập
+198,Giảng viên làm cố vấn học tập có được giảm giờ dạy không?,Cố vấn học tập
+199,Giảng viên có được dạy học bằng tiếng nước ngoài không và yêu cầu ngoại ngữ tối thiểu là gì?,Cố vấn học tập
+200,Sau bao lâu kể từ ngày thi tôi có thể xem kết quả học phần trên hệ thống?,Quyền lợi sinh viên

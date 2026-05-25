@@ -1,0 +1,21 @@
+{
+  "source_pdf": "apps\\ai-worker\\data\\student-form-data\\Giay-cam-doan-lam-mat-the-truoc-khi-lam-thu-tuc-bao-ve.pdf",
+  "generated_at": "2026-05-03T16:59:15.487796+00:00",
+  "pages": [
+    {
+      "page_number": 1,
+      "extraction_mode": "pypdf_layout",
+      "ocr_used": false,
+      "ocr_available": false,
+      "raw_chars": 2051
+    }
+  ],
+  "outputs": {
+    "raw_md": "apps\\ai-worker\\data\\student-form-data-raw\\Giay-cam-doan-lam-mat-the-truoc-khi-lam-thu-tuc-bao-ve.raw.md",
+    "clean_md": "apps\\ai-worker\\data\\student-form-data-clean\\Giay-cam-doan-lam-mat-the-truoc-khi-lam-thu-tuc-bao-ve.clean.md",
+    "schema_json": "apps\\ai-worker\\data\\student-form-data-schema\\Giay-cam-doan-lam-mat-the-truoc-khi-lam-thu-tuc-bao-ve.schema.json"
+  },
+  "warnings": [
+    "OCR fallback unavailable in current environment"
+  ]
+}

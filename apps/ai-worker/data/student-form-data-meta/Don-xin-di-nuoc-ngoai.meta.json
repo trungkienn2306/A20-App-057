@@ -1,0 +1,21 @@
+{
+  "source_pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-di-nuoc-ngoai.pdf",
+  "generated_at": "2026-05-03T16:59:14.967802+00:00",
+  "pages": [
+    {
+      "page_number": 1,
+      "extraction_mode": "pypdf_layout",
+      "ocr_used": false,
+      "ocr_available": false,
+      "raw_chars": 3425
+    }
+  ],
+  "outputs": {
+    "raw_md": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-di-nuoc-ngoai.raw.md",
+    "clean_md": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-di-nuoc-ngoai.clean.md",
+    "schema_json": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-di-nuoc-ngoai.schema.json"
+  },
+  "warnings": [
+    "OCR fallback unavailable in current environment"
+  ]
+}

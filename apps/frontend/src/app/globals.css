@@ -1,0 +1,83 @@
+@config "../../tailwind.config.ts";
+@import "tailwindcss";
+@import "../styles/design-tokens.css";
+@import "../styles/globals.css";
+
+@layer base {
+  :root {
+    --background: #f6f9ff;
+    --foreground: #171c21;
+    --outline-variant: #c2c6d2;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    border-color: var(--outline-variant);
+  }
+
+  body {
+    background:
+      radial-gradient(circle at top left, rgba(0, 54, 105, 0.08), transparent 24%),
+      radial-gradient(circle at 85% 10%, rgba(115, 92, 0, 0.05), transparent 20%),
+      linear-gradient(180deg, #f7faff 0%, #eff4fb 100%);
+    color: var(--foreground);
+    font-family: var(--font-be-vietnam-pro), sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .academic-gradient {
+    background: linear-gradient(135deg, #003669 0%, #134d8b 100%);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes route-progress {
+  0% {
+    transform: translateX(-85%) scaleX(0.4);
+  }
+  45% {
+    transform: translateX(15%) scaleX(0.85);
+  }
+  100% {
+    transform: translateX(120%) scaleX(0.55);
+  }
+}
+
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/fonts/material-symbols-outlined.ttf") format("truetype");
+}
+
+.material-symbols-outlined {
+  display: inline-block !important;
+  font-family: "Material Symbols Outlined" !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}

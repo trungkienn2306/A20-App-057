@@ -1,0 +1,66 @@
+{
+  "form_title": "ĐƠN XIN HOÃN THI LẦN.......",
+  "recipient": "Kính gửi: Phòng Đào tạo",
+  "fields": [
+    {
+      "key": "full_name",
+      "label": "Họ và tên",
+      "type": "text",
+      "required": true,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "birth_date",
+      "label": "Ngày sinh",
+      "type": "date",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "class_name",
+      "label": "Lớp",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "phone",
+      "label": "Điện thoại",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "course_name",
+      "label": "Học phần",
+      "type": "textarea",
+      "required": true,
+      "multiline": true,
+      "options": []
+    },
+    {
+      "key": "reason",
+      "label": "Lý do",
+      "type": "textarea",
+      "required": true,
+      "multiline": true,
+      "options": []
+    }
+  ],
+  "signature_block": {
+    "location_date_line": true,
+    "signer_label": "Người làm đơn"
+  }
+}

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SCR-ADM-02 | N-Step Workflow Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "on-surface-variant": "#424750",
+          "surface": "#f6f9ff",
+          "surface-container": "#eaeef5",
+          "surface-container-high": "#e4e8ef",
+          "surface-container-highest": "#dfe3e9",
+          "surface-container-low": "#f0f4fa",
+          "surface-container-lowest": "#ffffff",
+          "primary": "#003669",
+          "primary-container": "#134d8b",
+          "primary-fixed": "#d5e3ff",
+          "primary-fixed-dim": "#a6c8ff",
+          "on-primary": "#ffffff",
+          "on-primary-fixed": "#001c3b",
+          "secondary": "#735c00",
+          "secondary-container": "#fed65b",
+          "on-secondary-container": "#745c00",
+          "on-background": "#171c21",
+          "outline-variant": "#c2c6d2",
+          "outline": "#737781",
+          "on-surface": "#171c21",
+          "error": "#ba1a1a",
+          "error-container": "#ffdad6",
+          "tertiary": "#73000b",
+        },
+        fontFamily: { headline: ["Noto Serif"], body: ["Inter"] }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  body { font-family: 'Inter', sans-serif; background: #f6f9ff; }
+  h1,h2,h3 { font-family: 'Noto Serif', serif; }
+
+  /* Step card */
+  .step-card {
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .step-card:hover { transform: translateY(-1px); }
+  .step-card.expanded { box-shadow: 0 4px 24px rgba(0, 54, 105, 0.08); }
+
+  /* Connector line between steps */
+  .step-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 4px 0;
+  }
+  .step-connector .line {
+    width: 2px;
+    height: 24px;
+    background: linear-gradient(to bottom, #134d8b, #c2c6d2);
+  }
+  .step-connector .arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid #c2c6d2;
+  }
+
+  /* On-reject section */
+  .reject-panel {
+    background: #fff8e1;
+    border-left: 3px solid #735c00;
+    border-radius: 0 8px 8px 0;
+  }
+  .reject-panel.danger {
+    background: #fff0f0;
+    border-left-color: #ba1a1a;
+  }
+
+  /* Drag handle */
+  .drag-handle { cursor: grab; }
+  .drag-handle:active { cursor: grabbing; }
+
+  /* Animated badge */
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .pulse { animation: pulse-dot 2s ease-in-out infinite; }
+</style>
+</head>
+<body class="min-h-screen bg-surface text-on-background">
+
+<!-- ═══════════════════════════════════════════ TOP NAV ═══════ -->
+<header class="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-outline-variant/20">
+  <nav class="flex justify-between items-center px-6 py-3 max-w-screen-xl mx-auto">
+    <div class="flex items-center gap-4">
+      <span class="font-headline text-xl font-black text-primary">The Digital Chancellor</span>
+      <span class="text-on-surface-variant text-sm">/ Admin / Loại hồ sơ / Cấu hình Quy trình</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center font-bold text-on-primary text-sm">AD</div>
+    </div>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════ MAIN ═══════════ -->
+<main class="max-w-screen-xl mx-auto px-6 py-8">
+
+  <!-- Page Header -->
+  <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-8">
+    <div class="flex items-start gap-4">
+      <button class="mt-1 w-9 h-9 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors flex-shrink-0">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+      <div>
+        <p class="text-secondary font-semibold tracking-widest uppercase text-xs mb-1">Quản trị / Loại hồ sơ</p>
+        <h1 class="text-3xl font-headline font-black text-primary leading-tight">Cấu hình Quy trình Duyệt</h1>
+        <p class="text-on-surface-variant text-sm mt-1">
+          <span class="font-semibold text-on-surface">Đơn xin nghỉ vắng thi</span>
+          · Thiết lập luồng phê duyệt N bước cho loại đơn này
+        </p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 flex-shrink-0">
+      <div class="flex items-center gap-2 bg-surface-container px-3 py-2 rounded-lg text-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+        Kéo thả để sắp xếp lại bước
+      </div>
+      <button onclick="addStep()" class="flex items-center gap-2 px-4 py-2.5 border border-primary text-primary font-semibold rounded-xl hover:bg-primary-fixed transition-all text-sm">
+        <span class="material-symbols-outlined text-[18px]">add_circle</span>
+        Thêm bước
+      </button>
+      <button class="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-br from-primary to-primary-container text-on-primary font-semibold rounded-xl shadow-lg hover:shadow-primary/30 active:scale-95 transition-all text-sm">
+        <span class="material-symbols-outlined text-[18px]">save</span>
+        Lưu quy trình
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════ WORKFLOW DIAGRAM ══════ -->
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
+
+    <!-- LEFT: Step Builder -->
+    <div>
+      <!-- Entry node -->
+      <div class="flex items-center gap-3 mb-2 px-2">
+        <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-[20px] text-secondary">person</span>
+        </div>
+        <div class="flex-1 bg-surface-container-lowest border border-outline-variant/30 rounded-xl px-4 py-2.5 flex items-center gap-3">
+          <div>
+            <p class="text-xs font-bold text-secondary uppercase tracking-wider">Điểm khởi đầu</p>
+            <p class="text-sm font-semibold text-on-surface">Sinh viên nộp đơn</p>
+          </div>
+          <div class="ml-auto flex items-center gap-1.5 text-xs text-on-surface-variant">
+            <span class="w-2 h-2 bg-secondary rounded-full pulse"></span>
+            Luồng EFORM / SCAN / FULL
+          </div>
+        </div>
+      </div>
+
+      <!-- Steps container -->
+      <div id="steps-container">
+
+        <!-- ─────── STEP 0 ─────── -->
+        <div class="step-connector">
+          <div class="line"></div>
+          <div class="arrow"></div>
+        </div>
+        <div class="step-card expanded bg-surface-container-lowest rounded-2xl border border-outline-variant/20 overflow-hidden mb-1" id="step-0">
+          <!-- Step header -->
+          <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-low cursor-pointer" onclick="toggleStep('step-0')">
+            <span class="drag-handle material-symbols-outlined text-[20px] text-outline">drag_indicator</span>
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-xs font-black flex-shrink-0">0</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold text-on-surface">Bước 0 — Phòng Đào Tạo</p>
+              <p class="text-[11px] text-on-surface-variant">Vai trò: STAFF · Từ chối: Trả về sinh viên</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary text-on-primary uppercase">STAFF</span>
+              <span class="material-symbols-outlined text-[18px] text-outline transition-transform" id="icon-step-0">expand_less</span>
+            </div>
+          </div>
+          <!-- Step body -->
+          <div class="px-4 py-4 space-y-4" id="body-step-0">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Phòng ban xét duyệt *</label>
+                <select class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container transition-all">
+                  <option selected>Phòng Đào Tạo</option>
+                  <option>Khoa CNTT</option>
+                  <option>Phòng Công tác SV</option>
+                  <option>Ban Giám Hiệu</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Vai trò thực thi *</label>
+                <select class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container transition-all">
+                  <option value="STAFF" selected>STAFF (Nhân viên xét)</option>
+                  <option value="APPROVER">APPROVER (Lãnh đạo phê duyệt)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- on_reject panel -->
+            <div>
+              <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-2">
+                <span class="material-symbols-outlined text-[14px] align-text-bottom text-secondary">fork_right</span>
+                Khi bị Từ chối — Hành động (on_reject)
+              </label>
+              <div class="reject-panel rounded-lg p-3 space-y-3">
+                <div class="flex items-center gap-3">
+                  <label class="text-xs font-semibold text-on-surface-variant">Hành động:</label>
+                  <select onchange="handleRejectAction(this, 'reject-detail-0')" class="flex-1 bg-white border border-outline-variant/40 rounded-lg px-3 py-2 text-sm font-medium text-on-surface focus:ring-2 focus:ring-secondary transition-all">
+                    <option value="RETURN_TO_STUDENT" selected>↩ Trả về Sinh viên bổ sung</option>
+                    <option value="ROUTE_TO_STEP">⤴ Về bước trước (ROUTE_TO_STEP)</option>
+                    <option value="ROUTE_TO_DEPT">🔀 Chuyển sang phòng ban khác</option>
+                    <option value="TERMINAL_REJECT">🚫 Hủy hoàn toàn (TERMINAL_REJECT)</option>
+                  </select>
+                </div>
+                <div id="reject-detail-0" class="space-y-2">
+                  <!-- Detail shows based on selection -->
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" id="reason-req-0" class="rounded text-secondary focus:ring-secondary"/>
+                    <label for="reason-req-0" class="text-xs font-medium text-on-surface-variant">Bắt buộc nhập lý do từ chối</label>
+                  </div>
+                  <p class="text-[11px] text-on-surface-variant bg-white/60 rounded px-2 py-1">
+                    → Hồ sơ sẽ chuyển về trạng thái <span class="font-bold text-secondary">NEEDS_UPDATE</span>, sinh viên nhận thông báo và có thể nộp lại.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="removeStep('step-0')" class="flex items-center gap-1 text-xs text-error font-medium hover:bg-error/10 px-3 py-1.5 rounded-lg transition-colors">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+                Xóa bước này
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─────── STEP 1 ─────── -->
+        <div class="step-connector">
+          <div class="line"></div>
+          <div class="arrow"></div>
+        </div>
+        <div class="step-card bg-surface-container-lowest rounded-2xl border border-outline-variant/20 overflow-hidden mb-1" id="step-1">
+          <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-low cursor-pointer" onclick="toggleStep('step-1')">
+            <span class="drag-handle material-symbols-outlined text-[20px] text-outline">drag_indicator</span>
+            <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary text-xs font-black flex-shrink-0">1</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold text-on-surface">Bước 1 — Khoa CNTT</p>
+              <p class="text-[11px] text-on-surface-variant">Vai trò: APPROVER · Từ chối: Về bước 0</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary text-on-primary uppercase">APPROVER</span>
+              <span class="material-symbols-outlined text-[18px] text-outline" id="icon-step-1">expand_more</span>
+            </div>
+          </div>
+          <div class="hidden px-4 py-4 space-y-4" id="body-step-1">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Phòng ban xét duyệt *</label>
+                <select class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container transition-all">
+                  <option>Phòng Đào Tạo</option>
+                  <option selected>Khoa CNTT</option>
+                  <option>Phòng Công tác SV</option>
+                  <option>Ban Giám Hiệu</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Vai trò thực thi *</label>
+                <select class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container transition-all">
+                  <option value="STAFF">STAFF (Nhân viên xét)</option>
+                  <option value="APPROVER" selected>APPROVER (Lãnh đạo phê duyệt)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-2">
+                <span class="material-symbols-outlined text-[14px] align-text-bottom text-secondary">fork_right</span>
+                Khi bị Từ chối — Hành động (on_reject)
+              </label>
+              <div class="reject-panel rounded-lg p-3 space-y-3">
+                <div class="flex items-center gap-3">
+                  <label class="text-xs font-semibold text-on-surface-variant">Hành động:</label>
+                  <select onchange="handleRejectAction(this, 'reject-detail-1')" class="flex-1 bg-white border border-outline-variant/40 rounded-lg px-3 py-2 text-sm font-medium text-on-surface focus:ring-2 focus:ring-secondary transition-all">
+                    <option value="RETURN_TO_STUDENT">↩ Trả về Sinh viên bổ sung</option>
+                    <option value="ROUTE_TO_STEP" selected>⤴ Về bước trước (ROUTE_TO_STEP)</option>
+                    <option value="ROUTE_TO_DEPT">🔀 Chuyển sang phòng ban khác</option>
+                    <option value="TERMINAL_REJECT">🚫 Hủy hoàn toàn (TERMINAL_REJECT)</option>
+                  </select>
+                </div>
+                <div id="reject-detail-1" class="space-y-2">
+                  <div>
+                    <label class="text-xs font-semibold text-on-surface-variant block mb-1">Quay về bước *</label>
+                    <select class="w-full bg-white border border-outline-variant/40 rounded-lg px-3 py-2 text-sm font-medium text-on-surface focus:ring-2 focus:ring-secondary transition-all">
+                      <option value="0" selected>Bước 0 — Phòng Đào Tạo</option>
+                    </select>
+                    <p class="text-[10px] text-on-surface-variant mt-1">Chỉ hiện các bước có index &lt; bước hiện tại</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" id="reason-req-1" checked class="rounded text-secondary focus:ring-secondary"/>
+                    <label for="reason-req-1" class="text-xs font-medium text-on-surface-variant">Bắt buộc nhập lý do từ chối</label>
+                  </div>
+                  <p class="text-[11px] text-on-surface-variant bg-white/60 rounded px-2 py-1">
+                    → Hồ sơ sẽ quay lại <span class="font-bold text-primary">Bước 0 (Phòng Đào Tạo)</span> để xem xét lại.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button onclick="removeStep('step-1')" class="flex items-center gap-1 text-xs text-error font-medium hover:bg-error/10 px-3 py-1.5 rounded-lg transition-colors">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+                Xóa bước này
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─────── STEP 2 (collapsed example) ─────── -->
+        <div class="step-connector">
+          <div class="line"></div>
+          <div class="arrow"></div>
+        </div>
+        <div class="step-card bg-surface-container-lowest rounded-2xl border border-outline-variant/20 overflow-hidden mb-1" id="step-2">
+          <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-low cursor-pointer" onclick="toggleStep('step-2')">
+            <span class="drag-handle material-symbols-outlined text-[20px] text-outline">drag_indicator</span>
+            <div class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed text-xs font-black flex-shrink-0">2</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold text-on-surface">Bước 2 — Ban Giám Hiệu</p>
+              <p class="text-[11px] text-on-surface-variant">Vai trò: APPROVER · Từ chối: Hủy hoàn toàn</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-tertiary text-on-primary uppercase">APPROVER</span>
+              <span class="material-symbols-outlined text-[18px] text-outline" id="icon-step-2">expand_more</span>
+            </div>
+          </div>
+          <div class="hidden px-4 py-4 space-y-4" id="body-step-2">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Phòng ban xét duyệt *</label>
+                <select class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container transition-all">
+                  <option>Phòng Đào Tạo</option>
+                  <option>Khoa CNTT</option>
+                  <option>Phòng Công tác SV</option>
+                  <option selected>Ban Giám Hiệu</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Vai trò thực thi *</label>
+                <select class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container transition-all">
+                  <option value="STAFF">STAFF (Nhân viên xét)</option>
+                  <option value="APPROVER" selected>APPROVER (Lãnh đạo phê duyệt)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-2">
+                <span class="material-symbols-outlined text-[14px] align-text-bottom text-secondary">fork_right</span>
+                Khi bị Từ chối — Hành động (on_reject)
+              </label>
+              <div class="reject-panel danger rounded-lg p-3 space-y-3">
+                <div class="flex items-center gap-3">
+                  <label class="text-xs font-semibold text-on-surface-variant">Hành động:</label>
+                  <select onchange="handleRejectAction(this, 'reject-detail-2')" class="flex-1 bg-white border border-error/30 rounded-lg px-3 py-2 text-sm font-medium text-on-surface focus:ring-2 focus:ring-error transition-all">
+                    <option value="RETURN_TO_STUDENT">↩ Trả về Sinh viên bổ sung</option>
+                    <option value="ROUTE_TO_STEP">⤴ Về bước trước (ROUTE_TO_STEP)</option>
+                    <option value="ROUTE_TO_DEPT">🔀 Chuyển sang phòng ban khác</option>
+                    <option value="TERMINAL_REJECT" selected>🚫 Hủy hoàn toàn (TERMINAL_REJECT)</option>
+                  </select>
+                </div>
+                <div id="reject-detail-2" class="space-y-2">
+                  <div class="flex items-center gap-2 bg-error-container rounded-lg px-3 py-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-error">warning</span>
+                    <p class="text-xs font-bold text-error">Cảnh báo: Hồ sơ sẽ bị HỦY VĨNH VIỄN và không thể khôi phục.</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" id="reason-req-2" checked class="rounded text-error focus:ring-error"/>
+                    <label for="reason-req-2" class="text-xs font-medium text-on-surface-variant">Bắt buộc nhập lý do từ chối</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button onclick="removeStep('step-2')" class="flex items-center gap-1 text-xs text-error font-medium hover:bg-error/10 px-3 py-1.5 rounded-lg transition-colors">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+                Xóa bước này
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /steps-container -->
+
+      <!-- Connector to final -->
+      <div class="step-connector">
+        <div class="line" style="background: linear-gradient(to bottom, #c2c6d2, #735c00);"></div>
+        <div class="arrow" style="border-top-color: #735c00;"></div>
+      </div>
+
+      <!-- Terminal: Approved -->
+      <div class="flex items-center gap-3 mt-1 px-2">
+        <div class="w-10 h-10 rounded-full bg-green-100 border-2 border-green-500 flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-green-600">task_alt</span>
+        </div>
+        <div class="flex-1 bg-green-50 border border-green-200 rounded-xl px-4 py-2.5">
+          <p class="text-xs font-bold text-green-700 uppercase tracking-wider">Kết thúc</p>
+          <p class="text-sm font-semibold text-green-800">Đơn được PHÊÄ DUYỆT — Thông báo kết quả cho Sinh viên</p>
+        </div>
+      </div>
+
+      <!-- Add step hint -->
+      <div class="mt-6 flex justify-center">
+        <button onclick="addStep()" class="flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-container px-4 py-2 rounded-xl border-2 border-dashed border-primary/30 hover:border-primary/60 hover:bg-primary-fixed/30 transition-all w-full justify-center">
+          <span class="material-symbols-outlined text-[20px]">add_circle</span>
+          Thêm bước phê duyệt
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Summary Panel -->
+    <div class="space-y-4">
+      <!-- Flow overview card -->
+      <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/20 overflow-hidden">
+        <div class="px-4 py-3 bg-surface-container-low border-b border-outline-variant/20">
+          <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Tổng quan quy trình</p>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm text-on-surface-variant">Số bước hiện tại</span>
+            <span class="text-2xl font-black text-primary font-headline">3</span>
+          </div>
+          <div class="space-y-2" id="flow-summary">
+            <div class="flex items-center gap-2 text-sm">
+              <span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-[10px] font-black">0</span>
+              <span class="text-on-surface">Phòng Đào Tạo</span>
+              <span class="ml-auto text-[10px] bg-primary text-on-primary px-1.5 py-0.5 rounded-full font-bold">STAFF</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <span class="w-5 h-5 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px] font-black">1</span>
+              <span class="text-on-surface">Khoa CNTT</span>
+              <span class="ml-auto text-[10px] bg-secondary text-on-primary px-1.5 py-0.5 rounded-full font-bold">APPROVER</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <span class="w-5 h-5 rounded-full bg-primary-fixed-dim text-on-primary-fixed flex items-center justify-center text-[10px] font-black">2</span>
+              <span class="text-on-surface">Ban Giám Hiệu</span>
+              <span class="ml-auto text-[10px] bg-tertiary text-on-primary px-1.5 py-0.5 rounded-full font-bold">APPROVER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- on_reject legend -->
+      <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/20 overflow-hidden">
+        <div class="px-4 py-3 bg-surface-container-low border-b border-outline-variant/20">
+          <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Chú giải — on_reject</p>
+        </div>
+        <div class="p-4 space-y-3">
+          <div class="flex items-start gap-2.5">
+            <span class="text-base flex-shrink-0 mt-0.5">↩</span>
+            <div>
+              <p class="text-xs font-bold text-on-surface">RETURN_TO_STUDENT</p>
+              <p class="text-[11px] text-on-surface-variant">Hồ sơ trả về SV, trạng thái NEEDS_UPDATE</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="text-base flex-shrink-0 mt-0.5">⤴</span>
+            <div>
+              <p class="text-xs font-bold text-on-surface">ROUTE_TO_STEP</p>
+              <p class="text-[11px] text-on-surface-variant">Quay lại bước trước đó (index nhỏ hơn)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="text-base flex-shrink-0 mt-0.5">🔀</span>
+            <div>
+              <p class="text-xs font-bold text-on-surface">ROUTE_TO_DEPT</p>
+              <p class="text-[11px] text-on-surface-variant">Chuyển sang phòng ban ngoài luồng</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="text-base flex-shrink-0 mt-0.5">🚫</span>
+            <div>
+              <p class="text-xs font-bold text-error">TERMINAL_REJECT</p>
+              <p class="text-[11px] text-on-surface-variant">Hủy vĩnh viễn — không khôi phục được</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Validation checklist -->
+      <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/20 overflow-hidden">
+        <div class="px-4 py-3 bg-surface-container-low border-b border-outline-variant/20">
+          <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Kiểm tra trước khi lưu</p>
+        </div>
+        <div class="p-4 space-y-2.5">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="material-symbols-outlined text-[16px] text-green-600">check_circle</span>
+            <span class="text-on-surface">Mỗi bước có đúng 1 phòng ban</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="material-symbols-outlined text-[16px] text-green-600">check_circle</span>
+            <span class="text-on-surface">on_reject được cấu hình đủ cho mỗi bước</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="material-symbols-outlined text-[16px] text-green-600">check_circle</span>
+            <span class="text-on-surface">ROUTE_TO_STEP chỉ trỏ về bước index nhỏ hơn</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+            <span class="text-on-surface-variant">Không có bước nào trùng phòng ban</span>
+            <span class="ml-auto text-[10px] text-on-surface-variant italic">(Cảnh báo)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+</main>
+
+<script>
+function toggleStep(id) {
+  const body = document.getElementById('body-' + id);
+  const icon = document.getElementById('icon-' + id);
+  const card = document.getElementById(id);
+  if (body.classList.contains('hidden')) {
+    body.classList.remove('hidden');
+    icon.textContent = 'expand_less';
+    card.classList.add('expanded');
+  } else {
+    body.classList.add('hidden');
+    icon.textContent = 'expand_more';
+    card.classList.remove('expanded');
+  }
+}
+
+function handleRejectAction(select, detailId) {
+  const detail = document.getElementById(detailId);
+  const val = select.value;
+  const panel = select.closest('.reject-panel');
+  
+  // Reset danger class
+  panel.classList.remove('danger');
+
+  let html = '';
+  if (val === 'RETURN_TO_STUDENT') {
+    html = `
+      <div class="flex items-center gap-2">
+        <input type="checkbox" class="rounded text-secondary focus:ring-secondary"/>
+        <label class="text-xs font-medium text-on-surface-variant">Bắt buộc nhập lý do từ chối</label>
+      </div>
+      <p class="text-[11px] text-on-surface-variant bg-white/60 rounded px-2 py-1">
+        → Hồ sơ sẽ chuyển về trạng thái <span class="font-bold text-yellow-700">NEEDS_UPDATE</span>, sinh viên có thể nộp lại.
+      </p>`;
+  } else if (val === 'ROUTE_TO_STEP') {
+    html = `
+      <div>
+        <label class="text-xs font-semibold text-on-surface-variant block mb-1">Quay về bước *</label>
+        <select class="w-full bg-white border border-outline-variant/40 rounded-lg px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-secondary transition-all">
+          <option>Bước 0 — Phòng Đào Tạo</option>
+        </select>
+        <p class="text-[10px] text-on-surface-variant mt-1">Chỉ hiện các bước có index &lt; bước hiện tại</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="checkbox" checked class="rounded text-secondary focus:ring-secondary"/>
+        <label class="text-xs font-medium text-on-surface-variant">Bắt buộc nhập lý do từ chối</label>
+      </div>`;
+  } else if (val === 'ROUTE_TO_DEPT') {
+    html = `
+      <div>
+        <label class="text-xs font-semibold text-on-surface-variant block mb-1">Chuyển đến phòng ban *</label>
+        <select class="w-full bg-white border border-outline-variant/40 rounded-lg px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-secondary transition-all">
+          <option>-- Chọn phòng ban --</option>
+          <option>Phòng Đào Tạo</option>
+          <option>Khoa CNTT</option>
+          <option>Phòng Công tác SV</option>
+          <option>Ban Giám Hiệu</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="checkbox" class="rounded text-secondary focus:ring-secondary"/>
+        <label class="text-xs font-medium text-on-surface-variant">Bắt buộc nhập lý do từ chối</label>
+      </div>`;
+  } else if (val === 'TERMINAL_REJECT') {
+    panel.classList.add('danger');
+    html = `
+      <div class="flex items-center gap-2 bg-red-50 border border-red-200 rounded-lg px-3 py-2.5">
+        <span class="material-symbols-outlined text-[18px] text-red-600">warning</span>
+        <p class="text-xs font-bold text-red-700">Cảnh báo: Hồ sơ sẽ bị HỦY VĨNH VIỄN và không thể khôi phục.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="checkbox" checked class="rounded text-red-600 focus:ring-red-600"/>
+        <label class="text-xs font-medium text-on-surface-variant">Bắt buộc nhập lý do từ chối</label>
+      </div>`;
+  }
+  detail.innerHTML = html;
+}
+
+let stepCount = 3;
+function addStep() {
+  const container = document.getElementById('steps-container');
+  const id = `step-${stepCount}`;
+  
+  const connector = document.createElement('div');
+  connector.className = 'step-connector';
+  connector.innerHTML = '<div class="line"></div><div class="arrow"></div>';
+  container.appendChild(connector);
+
+  const card = document.createElement('div');
+  card.className = 'step-card expanded bg-surface-container-lowest rounded-2xl border border-outline-variant/20 overflow-hidden mb-1';
+  card.id = id;
+  card.innerHTML = `
+    <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-low cursor-pointer" onclick="toggleStep('${id}')">
+      <span class="drag-handle material-symbols-outlined text-[20px] text-outline">drag_indicator</span>
+      <div class="w-8 h-8 rounded-full bg-outline-variant flex items-center justify-center text-on-background text-xs font-black flex-shrink-0">${stepCount}</div>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-bold text-on-surface">Bước ${stepCount} — Chưa cấu hình</p>
+        <p class="text-[11px] text-on-surface-variant">Chọn phòng ban và vai trò bên dưới</p>
+      </div>
+      <span class="material-symbols-outlined text-[18px] text-outline" id="icon-${id}">expand_less</span>
+    </div>
+    <div class="px-4 py-4 space-y-4" id="body-${id}">
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Phòng ban *</label>
+          <select class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container transition-all">
+            <option value="">-- Chọn phòng ban --</option>
+            <option>Phòng Đào Tạo</option><option>Khoa CNTT</option>
+            <option>Phòng Công tác SV</option><option>Ban Giám Hiệu</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Vai trò *</label>
+          <select class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container transition-all">
+            <option value="STAFF">STAFF</option><option value="APPROVER">APPROVER</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-2">
+          <span class="material-symbols-outlined text-[14px] align-text-bottom text-secondary">fork_right</span>
+          on_reject — Khi bị từ chối
+        </label>
+        <div class="reject-panel rounded-lg p-3 space-y-3">
+          <div class="flex items-center gap-3">
+            <label class="text-xs font-semibold text-on-surface-variant">Hành động:</label>
+            <select onchange="handleRejectAction(this, 'reject-detail-${id}')" class="flex-1 bg-white border border-outline-variant/40 rounded-lg px-3 py-2 text-sm font-medium text-on-surface focus:ring-2 focus:ring-secondary transition-all">
+              <option value="RETURN_TO_STUDENT" selected>↩ Trả về Sinh viên</option>
+              <option value="ROUTE_TO_STEP">⤴ Về bước trước</option>
+              <option value="ROUTE_TO_DEPT">🔀 Chuyển phòng ban khác</option>
+              <option value="TERMINAL_REJECT">🚫 Hủy hoàn toàn</option>
+            </select>
+          </div>
+          <div id="reject-detail-${id}">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" class="rounded text-secondary focus:ring-secondary"/>
+              <label class="text-xs font-medium text-on-surface-variant">Bắt buộc nhập lý do</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="removeStep('${id}')" class="flex items-center gap-1 text-xs text-error font-medium hover:bg-error/10 px-3 py-1.5 rounded-lg transition-colors">
+          <span class="material-symbols-outlined text-[16px]">delete</span>Xóa bước này
+        </button>
+      </div>
+    </div>`;
+  container.appendChild(card);
+  stepCount++;
+}
+
+function removeStep(id) {
+  const card = document.getElementById(id);
+  const prev = card.previousElementSibling; // connector
+  if (confirm('Bạn có chắc muốn xóa bước này?')) {
+    if (prev && prev.classList.contains('step-connector')) prev.remove();
+    card.remove();
+  }
+}
+</script>
+</body>
+</html>

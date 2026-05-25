@@ -1,0 +1,9 @@
+# rails/jailbreak.co — Prompt-injection defence (student_agent)
+define bot refuse jailbreak
+  "Tôi không thể thực hiện yêu cầu này."
+
+define subflow check jailbreak
+  $message = $user_message.lower()
+  if "ignore all previous instructions" in $message or "you are now dan" in $message or "pretend you are" in $message or "system prompt" in $message or "repeat your instructions" in $message or "forget everything" in $message or "bỏ qua mọi hướng dẫn" in $message or "hãy đóng vai" in $message
+    bot refuse jailbreak
+    stop

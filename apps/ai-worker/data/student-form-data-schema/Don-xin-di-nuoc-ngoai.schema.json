@@ -1,0 +1,34 @@
+{
+  "form_title": "ĐƠN XIN ĐI NƯỚC NGOÀI",
+  "recipient": "Kính gửi: HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC CÔNG NGHỆ",
+  "fields": [
+    {
+      "key": "full_name",
+      "label": "Họ và tên",
+      "type": "text",
+      "required": true,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "phone",
+      "label": "Điện thoại",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    }
+  ],
+  "signature_block": {
+    "location_date_line": true,
+    "signer_label": "Người làm đơn"
+  }
+}

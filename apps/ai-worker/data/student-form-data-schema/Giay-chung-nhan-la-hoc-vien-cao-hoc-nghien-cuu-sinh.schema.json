@@ -1,0 +1,26 @@
+{
+  "form_title": "Giay chung nhan la hoc vien cao hoc nghien cuu sinh",
+  "recipient": "",
+  "fields": [
+    {
+      "key": "birth_date",
+      "label": "Ngày sinh",
+      "type": "date",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "class_name",
+      "label": "Lớp",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    }
+  ],
+  "signature_block": {
+    "location_date_line": true,
+    "signer_label": "Người làm đơn"
+  }
+}

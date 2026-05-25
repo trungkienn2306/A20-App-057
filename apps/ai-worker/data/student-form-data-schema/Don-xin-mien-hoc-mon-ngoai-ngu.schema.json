@@ -1,0 +1,42 @@
+{
+  "form_title": "ĐƠN XIN MIỄN HỌC VÀ CÔNG NHẬN ĐIỂM MÔN HỌC",
+  "recipient": "Kính gửi: Ban Giám hiệu Trường Đại học Công nghệ",
+  "fields": [
+    {
+      "key": "birth_date",
+      "label": "Ngày sinh",
+      "type": "date",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "phone",
+      "label": "Điện thoại",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "course_name",
+      "label": "Học phần",
+      "type": "textarea",
+      "required": true,
+      "multiline": true,
+      "options": []
+    }
+  ],
+  "signature_block": {
+    "location_date_line": true,
+    "signer_label": "Người làm đơn"
+  }
+}

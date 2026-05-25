@@ -1,0 +1,21 @@
+{
+  "source_pdf": "apps\\ai-worker\\data\\student-form-data\\Bieu-mau-nop-HS-ho-tro-CPHT.pdf",
+  "generated_at": "2026-05-03T17:00:58.191219+00:00",
+  "pages": [
+    {
+      "page_number": 1,
+      "extraction_mode": "pypdf_layout",
+      "ocr_used": false,
+      "ocr_available": false,
+      "raw_chars": 2379
+    }
+  ],
+  "outputs": {
+    "raw_md": "apps\\ai-worker\\data\\student-form-data-raw\\Bieu-mau-nop-HS-ho-tro-CPHT.raw.md",
+    "clean_md": "apps\\ai-worker\\data\\student-form-data-clean\\Bieu-mau-nop-HS-ho-tro-CPHT.clean.md",
+    "schema_json": "apps\\ai-worker\\data\\student-form-data-schema\\Bieu-mau-nop-HS-ho-tro-CPHT.schema.json"
+  },
+  "warnings": [
+    "OCR fallback unavailable in current environment"
+  ]
+}

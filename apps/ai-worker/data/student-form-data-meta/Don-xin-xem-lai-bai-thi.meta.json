@@ -1,0 +1,21 @@
+{
+  "source_pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-xem-lai-bai-thi.pdf",
+  "generated_at": "2026-05-03T16:59:15.438804+00:00",
+  "pages": [
+    {
+      "page_number": 1,
+      "extraction_mode": "pypdf_layout",
+      "ocr_used": false,
+      "ocr_available": false,
+      "raw_chars": 1524
+    }
+  ],
+  "outputs": {
+    "raw_md": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-xem-lai-bai-thi.raw.md",
+    "clean_md": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-xem-lai-bai-thi.clean.md",
+    "schema_json": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-xem-lai-bai-thi.schema.json"
+  },
+  "warnings": [
+    "OCR fallback unavailable in current environment"
+  ]
+}

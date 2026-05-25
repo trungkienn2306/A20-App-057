@@ -1,0 +1,13 @@
+.coverage
+.env
+.env.*
+!.env.example
+.pytest_cache
+.venv
+__pycache__
+*.log
+*.pyc
+*.pyo
+htmlcov
+tests
+src/vision stages/ai_pipeline_architecture.md

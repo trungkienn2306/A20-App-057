@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard | The Digital Chancellor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;0,900;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#424750",
+                    "inverse-surface": "#2c3136",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d6dae1",
+                    "surface-container-highest": "#dfe3e9",
+                    "surface": "#f6f9ff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#ffa69f",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#064785",
+                    "secondary": "#735c00",
+                    "on-background": "#171c21",
+                    "surface-bright": "#f6f9ff",
+                    "surface-container": "#eaeef5",
+                    "on-primary-container": "#96bfff",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-primary-fixed": "#001c3b",
+                    "primary": "#003669",
+                    "surface-variant": "#dfe3e9",
+                    "secondary-fixed-dim": "#e9c349",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "secondary-fixed": "#ffe088",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#a6c8ff",
+                    "surface-container-low": "#f0f4fa",
+                    "primary-fixed": "#d5e3ff",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c2c6d2",
+                    "surface-container-high": "#e4e8ef",
+                    "on-surface": "#171c21",
+                    "primary-container": "#134d8b",
+                    "tertiary-fixed": "#ffdad6",
+                    "tertiary-container": "#9e0013",
+                    "primary-fixed-dim": "#a6c8ff",
+                    "outline": "#737781",
+                    "on-secondary-fixed": "#241a00",
+                    "inverse-on-surface": "#edf1f7",
+                    "secondary-container": "#fed65b",
+                    "background": "#f6f9ff",
+                    "tertiary": "#73000b",
+                    "on-tertiary-fixed": "#410003",
+                    "on-tertiary-fixed-variant": "#930011",
+                    "surface-tint": "#2d5f9e",
+                    "on-secondary-container": "#745c00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Noto Serif"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-background font-body min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="w-full sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm shadow-blue-900/5">
+<nav class="flex justify-between items-center w-full px-6 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-serif font-black tracking-tighter text-[#134D8B] dark:text-blue-400">The Digital Chancellor</span>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-serif tracking-tight font-semibold text-lg text-[#134D8B] dark:text-blue-400 border-b-2 border-[#134D8B] dark:border-blue-400 pb-1 active:scale-95 transform transition-transform" href="#">Home</a>
+<a class="font-serif tracking-tight font-semibold text-lg text-slate-600 dark:text-slate-400 hover:text-[#134D8B] transition-colors active:scale-95 transform transition-transform" href="#">New Request</a>
+<a class="font-serif tracking-tight font-semibold text-lg text-slate-600 dark:text-slate-400 hover:text-[#134D8B] transition-colors active:scale-95 transform transition-transform" href="#">My Applications</a>
+<a class="font-serif tracking-tight font-semibold text-lg text-slate-600 dark:text-slate-400 hover:text-[#134D8B] transition-colors active:scale-95 transform transition-transform" href="#">Admin Dashboard</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-slate-600 dark:text-slate-400 hover:text-[#134D8B] transition-colors cursor-pointer font-serif tracking-tight font-semibold text-lg">Logout</span>
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-fixed" data-alt="Professional headshot of a student in a scholarly environment, warm natural lighting, blurred academic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJs6fJO1J1_mhCYFYSY_xtYCzrLMa5QMd1pCI1j9LHfiBoOLLD99LY_1gfMsl_440HWKTnMtzEwUB4GbUhzhhUZ9mAW1Z9gjZmTzLtOmR56hvAJBt2dzXszLt_Iu4i0iy7kcB9CjH4bGu2FPqYS6E-21A6V8cnzOMTRW1LbHkjSh88zfvEB10hyBXDKgekkhUcpH_UcPH65rDcdZGRELhNrFsr8D2C50oout1r8t4DN2He-R97gmDiwwyOlnjJKGfBs2valTlLeuM"/>
+</div>
+</nav>
+</header>
+<main class="flex-grow w-full max-w-screen-2xl mx-auto px-6 py-12 lg:py-16">
+<!-- Hero Greeting Section -->
+<section class="mb-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div class="max-w-2xl">
+<h1 class="font-headline text-5xl lg:text-6xl text-primary font-black tracking-tight mb-4">Welcome, Julian</h1>
+<p class="font-body text-xl text-on-surface-variant leading-relaxed">
+                        Your academic journey is in good standing. You have <span class="text-secondary font-bold">3 active requests</span> requiring attention this week.
+                    </p>
+</div>
+<div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-4 rounded-xl font-semibold flex items-center gap-3 shadow-lg shadow-primary/20 hover:scale-[1.02] transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                        New Request
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Summary of Active Requests (Large Span) -->
+<div class="lg:col-span-8 space-y-8">
+<h2 class="font-headline text-2xl text-on-surface-variant italic mb-6">Active Institutional Requests</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Request Card 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-b-2 border-primary group hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase">ID: 4892-A</span>
+<div class="text-secondary">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<h3 class="font-headline text-xl font-bold text-primary mb-2">Thesis Proposal Review</h3>
+<p class="text-on-surface-variant text-sm mb-6">Department of Advanced Digital Humanities</p>
+<div class="flex items-center gap-4">
+<div class="flex-grow bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[75%]"></div>
+</div>
+<span class="text-xs font-bold text-secondary">75%</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-3">Current Status: <span class="font-semibold">Dean's Signature Pending</span></p>
+</div>
+<!-- Request Card 2 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-b-2 border-outline-variant group hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-6">
+<span class="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase">ID: 5012-C</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-primary mb-2">Inter-Library Loan Access</h3>
+<p class="text-on-surface-variant text-sm mb-6">Special Collections: Oxford Archives</p>
+<div class="flex items-center gap-4">
+<div class="flex-grow bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[30%]"></div>
+</div>
+<span class="text-xs font-bold text-primary-container">30%</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-3">Current Status: <span class="font-semibold">Verification Stage</span></p>
+</div>
+</div>
+<!-- Featured Card - Visual/Editorial -->
+<div class="relative bg-primary-container rounded-xl overflow-hidden min-h-[300px] flex items-center p-12">
+<div class="absolute inset-0 opacity-40 mix-blend-overlay">
+<img alt="Academic desk" class="w-full h-full object-cover" data-alt="Close up of a classic fountain pen resting on aged manuscript paper, soft library lighting, high-end academic atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfOqtOnz_X12huc1TWV5QL7_JYMQQwCY4sThB8vHQgdiU3HhPlCWp3DbMhcTjdNkPg03wik2XfjeA8dAZKchMtd-SIsEU_Jy4vnKp0nhLUdowgTdjfiQow1VLS3F_4TlenJQrJOoy4qbqZP6QaVZ6mt8D5kSf7aWZwHZ1QYr9aK-FSe2LcLz0aWrMuuChjjgbXnt-5SRGxUk38WcoX2RhMFaNfF7AtAZ6HzE25r_wS_v695cJCSG2DoRCG1qve3_x6Wvx5VzQ2LAs"/>
+</div>
+<div class="relative z-10 max-w-md">
+<h3 class="font-headline text-3xl text-on-primary font-bold mb-4">Institutional Guidelines 2024</h3>
+<p class="text-primary-fixed text-lg mb-8 leading-relaxed">Ensure your submissions adhere to the updated scholarly standards for the upcoming semester.</p>
+<button class="bg-surface-container-lowest text-primary px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-primary-fixed transition-colors">
+                            View Handbook
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Activity Feed (Side Column) -->
+<aside class="lg:col-span-4">
+<div class="bg-surface-container-low rounded-xl p-8 sticky top-32">
+<h2 class="font-headline text-2xl text-primary font-bold mb-8">Recent Activity</h2>
+<div class="space-y-0 relative">
+<!-- Vertical Timeline Track -->
+<div class="absolute left-2.5 top-2 bottom-2 w-1 bg-surface-container-highest"></div>
+<!-- Update 1 -->
+<div class="relative pl-10 pb-10">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-secondary ring-4 ring-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="check" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<span class="text-xs font-bold text-secondary uppercase tracking-widest">Today, 10:45 AM</span>
+<h4 class="font-bold text-on-surface mt-1">Application Approved</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed mt-1">The Digital Chancellor has confirmed your research grant eligibility for Project Alpha.</p>
+</div>
+</div>
+<!-- Update 2 -->
+<div class="relative pl-10 pb-10">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-primary ring-4 ring-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="edit">edit</span>
+</div>
+<div>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Yesterday</span>
+<h4 class="font-bold text-on-surface mt-1">Comment Received</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed mt-1">Dr. Aris Thorne left a note on your <span class="italic">Thesis Proposal Review</span>.</p>
+<button class="mt-3 text-primary text-xs font-bold hover:underline">Read Comment</button>
+</div>
+</div>
+<!-- Update 3 -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-surface-container-highest ring-4 ring-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant" data-icon="history">history</span>
+</div>
+<div>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Oct 12, 2024</span>
+<h4 class="font-bold text-on-surface mt-1">Document Archived</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed mt-1">Your 2023 Summer Practicum Report has been moved to permanent records.</p>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-outline-variant/20">
+<button class="w-full py-4 text-primary font-bold hover:bg-surface-container-high rounded-lg transition-colors border border-primary/20">
+                            View Full History
+                        </button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto py-12 bg-slate-50 dark:bg-slate-950 border-t border-slate-200/10">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 space-y-4 md:space-y-0 max-w-screen-2xl mx-auto">
+<span class="font-serif italic text-slate-400">The Digital Chancellor</span>
+<span class="font-sans text-sm tracking-wide text-slate-500 dark:text-slate-400">© 2024 Institutional Elegance. All academic rights reserved.</span>
+<div class="flex gap-8">
+<a class="font-sans text-sm tracking-wide text-slate-500 dark:text-slate-400 hover:text-[#735c00] transition-colors cursor-pointer" href="#">Contact Support</a>
+<a class="font-sans text-sm tracking-wide text-slate-500 dark:text-slate-400 hover:text-[#735c00] transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-sans text-sm tracking-wide text-slate-500 dark:text-slate-400 hover:text-[#735c00] transition-colors cursor-pointer" href="#">Institutional Guidelines</a>
+</div>
+</div>
+</footer>
+</body></html>

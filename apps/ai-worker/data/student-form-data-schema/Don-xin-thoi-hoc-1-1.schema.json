@@ -1,0 +1,50 @@
+{
+  "form_title": "ĐƠN XIN THÔI HỌC",
+  "recipient": "Kính gửi: Ban giám hiệu Trường Đại học Công nghệ",
+  "fields": [
+    {
+      "key": "full_name",
+      "label": "Họ và tên",
+      "type": "text",
+      "required": true,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "student_code",
+      "label": "Mã số HV",
+      "type": "text",
+      "required": true,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "birth_date",
+      "label": "Ngày sinh",
+      "type": "date",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "class_name",
+      "label": "Lớp",
+      "type": "text",
+      "required": false,
+      "multiline": false,
+      "options": []
+    },
+    {
+      "key": "reason",
+      "label": "Lý do",
+      "type": "textarea",
+      "required": true,
+      "multiline": true,
+      "options": []
+    }
+  ],
+  "signature_block": {
+    "location_date_line": true,
+    "signer_label": "Người làm đơn"
+  }
+}

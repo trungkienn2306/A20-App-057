@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-05-03T17:00:58.398899+00:00",
+  "source_dir": "apps\\ai-worker\\data\\student-form-data",
+  "total_pdfs": 19,
+  "items": [
+    {
+      "base": "Bieu-mau-nop-ho-so-nhan-TCXH",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Bieu-mau-nop-ho-so-nhan-TCXH.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Bieu-mau-nop-ho-so-nhan-TCXH.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Bieu-mau-nop-ho-so-nhan-TCXH.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Bieu-mau-nop-ho-so-nhan-TCXH.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Bieu-mau-nop-ho-so-nhan-TCXH.meta.json",
+      "field_count": 6
+    },
+    {
+      "base": "Bieu-mau-nop-HS-ho-tro-CPHT",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Bieu-mau-nop-HS-ho-tro-CPHT.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Bieu-mau-nop-HS-ho-tro-CPHT.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Bieu-mau-nop-HS-ho-tro-CPHT.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Bieu-mau-nop-HS-ho-tro-CPHT.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Bieu-mau-nop-HS-ho-tro-CPHT.meta.json",
+      "field_count": 5
+    },
+    {
+      "base": "Don-dang-ky-dieu-chinh-mon-hoc",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Don-dang-ky-dieu-chinh-mon-hoc.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Don-dang-ky-dieu-chinh-mon-hoc.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Don-dang-ky-dieu-chinh-mon-hoc.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Don-dang-ky-dieu-chinh-mon-hoc.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Don-dang-ky-dieu-chinh-mon-hoc.meta.json",
+      "field_count": 4
+    },
+    {
+      "base": "Don-xin-di-nuoc-ngoai",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-di-nuoc-ngoai.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-di-nuoc-ngoai.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-di-nuoc-ngoai.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-di-nuoc-ngoai.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Don-xin-di-nuoc-ngoai.meta.json",
+      "field_count": 3
+    },
+    {
+      "base": "Don-xin-doi-chuyen-nganh-dao-tao",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-doi-chuyen-nganh-dao-tao.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-doi-chuyen-nganh-dao-tao.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-doi-chuyen-nganh-dao-tao.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-doi-chuyen-nganh-dao-tao.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Don-xin-doi-chuyen-nganh-dao-tao.meta.json",
+      "field_count": 5
+    },
+    {
+      "base": "Don-xin-hoan-thi",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-hoan-thi.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-hoan-thi.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-hoan-thi.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-hoan-thi.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Don-xin-hoan-thi.meta.json",
+      "field_count": 7
+    },
+    {
+      "base": "Don-xin-mien-hoc-mon-ngoai-ngu",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-mien-hoc-mon-ngoai-ngu.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-mien-hoc-mon-ngoai-ngu.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-mien-hoc-mon-ngoai-ngu.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-mien-hoc-mon-ngoai-ngu.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Don-xin-mien-hoc-mon-ngoai-ngu.meta.json",
+      "field_count": 4
+    },
+    {
+      "base": "Don-xin-mien-hoc-tieng-Anh-co-ban",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-mien-hoc-tieng-Anh-co-ban.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-mien-hoc-tieng-Anh-co-ban.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-mien-hoc-tieng-Anh-co-ban.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-mien-hoc-tieng-Anh-co-ban.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Don-xin-mien-hoc-tieng-Anh-co-ban.meta.json",
+      "field_count": 5
+    },
+    {
+      "base": "Don-xin-nghi-hoc-co-thoi-han-1-1",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-nghi-hoc-co-thoi-han-1-1.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-nghi-hoc-co-thoi-han-1-1.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-nghi-hoc-co-thoi-han-1-1.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-nghi-hoc-co-thoi-han-1-1.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Don-xin-nghi-hoc-co-thoi-han-1-1.meta.json",
+      "field_count": 7
+    },
+    {
+      "base": "Don-xin-thoi-hoc-1-1",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-thoi-hoc-1-1.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-thoi-hoc-1-1.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-thoi-hoc-1-1.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-thoi-hoc-1-1.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Don-xin-thoi-hoc-1-1.meta.json",
+      "field_count": 5
+    },
+    {
+      "base": "Don-xin-tiep-tuc-hoc-tap",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-tiep-tuc-hoc-tap.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-tiep-tuc-hoc-tap.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-tiep-tuc-hoc-tap.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-tiep-tuc-hoc-tap.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Don-xin-tiep-tuc-hoc-tap.meta.json",
+      "field_count": 6
+    },
+    {
+      "base": "Don-xin-xem-lai-bai-thi",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Don-xin-xem-lai-bai-thi.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Don-xin-xem-lai-bai-thi.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Don-xin-xem-lai-bai-thi.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Don-xin-xem-lai-bai-thi.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Don-xin-xem-lai-bai-thi.meta.json",
+      "field_count": 11
+    },
+    {
+      "base": "Giay-cam-doan-lam-mat-the-truoc-khi-lam-thu-tuc-bao-ve",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Giay-cam-doan-lam-mat-the-truoc-khi-lam-thu-tuc-bao-ve.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Giay-cam-doan-lam-mat-the-truoc-khi-lam-thu-tuc-bao-ve.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Giay-cam-doan-lam-mat-the-truoc-khi-lam-thu-tuc-bao-ve.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Giay-cam-doan-lam-mat-the-truoc-khi-lam-thu-tuc-bao-ve.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Giay-cam-doan-lam-mat-the-truoc-khi-lam-thu-tuc-bao-ve.meta.json",
+      "field_count": 6
+    },
+    {
+      "base": "Giay-chung-nhan-la-hoc-vien-cao-hoc-nghien-cuu-sinh",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Giay-chung-nhan-la-hoc-vien-cao-hoc-nghien-cuu-sinh.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Giay-chung-nhan-la-hoc-vien-cao-hoc-nghien-cuu-sinh.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Giay-chung-nhan-la-hoc-vien-cao-hoc-nghien-cuu-sinh.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Giay-chung-nhan-la-hoc-vien-cao-hoc-nghien-cuu-sinh.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Giay-chung-nhan-la-hoc-vien-cao-hoc-nghien-cuu-sinh.meta.json",
+      "field_count": 2
+    },
+    {
+      "base": "Mau-don-xin-MGHP_ND238",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Mau-don-xin-MGHP_ND238.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Mau-don-xin-MGHP_ND238.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Mau-don-xin-MGHP_ND238.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Mau-don-xin-MGHP_ND238.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Mau-don-xin-MGHP_ND238.meta.json",
+      "field_count": 6
+    },
+    {
+      "base": "Mau-don-xin-xac-nhan-nhan-than_MGHP_ND238",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Mau-don-xin-xac-nhan-nhan-than_MGHP_ND238.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Mau-don-xin-xac-nhan-nhan-than_MGHP_ND238.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Mau-don-xin-xac-nhan-nhan-than_MGHP_ND238.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Mau-don-xin-xac-nhan-nhan-than_MGHP_ND238.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Mau-don-xin-xac-nhan-nhan-than_MGHP_ND238.meta.json",
+      "field_count": 0
+    },
+    {
+      "base": "Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238-1",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238-1.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238-1.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238-1.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238-1.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238-1.meta.json",
+      "field_count": 0
+    },
+    {
+      "base": "Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Mau-don-xin-xac-nhan-o-vung-kho-khan-DBKK-vung-III._MGHP_ND238.meta.json",
+      "field_count": 0
+    },
+    {
+      "base": "Phieu-thanh-toan",
+      "pdf": "apps\\ai-worker\\data\\student-form-data\\Phieu-thanh-toan.pdf",
+      "raw": "apps\\ai-worker\\data\\student-form-data-raw\\Phieu-thanh-toan.raw.md",
+      "clean": "apps\\ai-worker\\data\\student-form-data-clean\\Phieu-thanh-toan.clean.md",
+      "schema": "apps\\ai-worker\\data\\student-form-data-schema\\Phieu-thanh-toan.schema.json",
+      "meta": "apps\\ai-worker\\data\\student-form-data-meta\\Phieu-thanh-toan.meta.json",
+      "field_count": 4
+    }
+  ]
+}

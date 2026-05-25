@@ -1,0 +1,19 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "--tb=short -q --cov=app --cov-report=term-missing --cov-fail-under=80"
+filterwarnings = [
+    'ignore:datetime.datetime.utcnow\(\) is deprecated.*:DeprecationWarning:jose.jwt',
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = [
+    "app/db/base.py",
+    "alembic/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

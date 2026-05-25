@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SCR-ADM-03 | Quản lý Người dùng</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "on-surface-variant": "#424750", "surface": "#f6f9ff",
+          "surface-container": "#eaeef5", "surface-container-high": "#e4e8ef",
+          "surface-container-highest": "#dfe3e9", "surface-container-low": "#f0f4fa",
+          "surface-container-lowest": "#ffffff", "primary": "#003669",
+          "primary-container": "#134d8b", "primary-fixed": "#d5e3ff",
+          "on-primary": "#ffffff", "on-primary-fixed": "#001c3b",
+          "secondary": "#735c00", "secondary-container": "#fed65b",
+          "on-background": "#171c21", "outline-variant": "#c2c6d2",
+          "on-surface": "#171c21", "error": "#ba1a1a", "tertiary": "#73000b",
+        },
+        fontFamily: { headline: ["Noto Serif"], body: ["Inter"] }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  body { font-family: 'Inter', sans-serif; }
+  h1,h2,h3 { font-family: 'Noto Serif', serif; }
+  .modal-overlay { position:fixed;inset:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center; }
+</style>
+</head>
+<body class="bg-surface text-on-background min-h-screen">
+
+<!-- TopNav -->
+<header class="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-outline-variant/20">
+  <nav class="flex justify-between items-center px-6 py-3 max-w-screen-xl mx-auto">
+    <div class="flex items-center gap-6">
+      <span class="font-headline text-xl font-black text-primary">The Digital Chancellor</span>
+      <span class="text-on-surface-variant text-sm">/ Quản trị / Người dùng</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-sm font-bold">AD</div>
+    </div>
+  </nav>
+</header>
+
+<main class="max-w-screen-xl mx-auto px-6 py-8">
+
+  <!-- Page Header -->
+  <div class="flex flex-col md:flex-row justify-between items-end gap-4 mb-8">
+    <div>
+      <p class="text-secondary font-semibold tracking-widest uppercase text-xs mb-1">Quản trị hệ thống</p>
+      <h1 class="text-4xl font-headline font-black text-primary">Quản lý Người dùng</h1>
+      <p class="text-on-surface-variant text-sm mt-1">Quản lý tài khoản sinh viên, nhân viên và quản trị viên</p>
+    </div>
+    <button onclick="document.getElementById('create-modal').classList.remove('hidden')"
+      class="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-br from-primary to-primary-container text-on-primary font-semibold rounded-xl shadow-lg hover:shadow-primary/30 active:scale-95 transition-all text-sm">
+      <span class="material-symbols-outlined text-[20px]">person_add</span>
+      Thêm người dùng
+    </button>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-primary-container text-on-primary p-5 rounded-xl relative overflow-hidden">
+      <p class="text-xs text-on-primary/70 font-medium mb-1 uppercase tracking-wide">Tổng tài khoản</p>
+      <p class="text-4xl font-black font-headline">248</p>
+      <span class="material-symbols-outlined absolute -right-2 -bottom-2 text-7xl text-on-primary/10">group</span>
+    </div>
+    <div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/10">
+      <p class="text-xs text-on-surface-variant font-medium mb-1 uppercase tracking-wide">Sinh viên</p>
+      <p class="text-3xl font-black font-headline text-primary">230</p>
+      <span class="text-xs text-secondary font-semibold">93%</span>
+    </div>
+    <div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/10">
+      <p class="text-xs text-on-surface-variant font-medium mb-1 uppercase tracking-wide">Nhân viên</p>
+      <p class="text-3xl font-black font-headline text-primary">15</p>
+      <span class="text-xs text-green-600 font-semibold">Tất cả hoạt động</span>
+    </div>
+    <div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/10">
+      <p class="text-xs text-on-surface-variant font-medium mb-1 uppercase tracking-wide">Quản trị</p>
+      <p class="text-3xl font-black font-headline text-primary">3</p>
+      <span class="text-xs text-on-surface-variant">+ 1 Approver</span>
+    </div>
+  </div>
+
+  <!-- Filter toolbar -->
+  <div class="bg-surface-container-low rounded-xl p-1 mb-6">
+    <div class="bg-surface-container-lowest rounded-lg p-4 flex flex-wrap items-center gap-4">
+      <div class="relative flex-1 min-w-[200px]">
+        <span class="material-symbols-outlined text-outline absolute left-3 top-1/2 -translate-y-1/2 text-[20px]">search</span>
+        <input class="bg-surface-container border-none rounded-lg pl-9 pr-4 py-2 w-full text-sm focus:ring-2 focus:ring-primary-container transition-all" placeholder="Tìm tên, email, MSSV..." type="text"/>
+      </div>
+      <!-- Role Filter Chips -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs text-on-surface-variant font-semibold uppercase tracking-widest">Vai trò:</span>
+        <span class="bg-primary text-on-primary px-3 py-1 rounded-full text-xs font-semibold cursor-pointer">Tất cả</span>
+        <span class="bg-surface-container-high text-on-surface px-3 py-1 rounded-full text-xs font-semibold cursor-pointer hover:bg-outline-variant/30 transition-colors">Sinh viên</span>
+        <span class="bg-surface-container-high text-on-surface px-3 py-1 rounded-full text-xs font-semibold cursor-pointer hover:bg-outline-variant/30 transition-colors">Nhân viên</span>
+        <span class="bg-surface-container-high text-on-surface px-3 py-1 rounded-full text-xs font-semibold cursor-pointer hover:bg-outline-variant/30 transition-colors">Approver</span>
+        <span class="bg-surface-container-high text-on-surface px-3 py-1 rounded-full text-xs font-semibold cursor-pointer hover:bg-outline-variant/30 transition-colors">Admin</span>
+      </div>
+      <!-- Dept filter -->
+      <select class="bg-surface-container border-none rounded-lg px-3 py-2 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container">
+        <option>Tất cả phòng ban</option>
+        <option>Phòng Đào Tạo</option>
+        <option>Khoa CNTT</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="bg-surface-container-low rounded-xl p-1 overflow-hidden">
+    <div class="bg-surface-container-lowest rounded-lg overflow-x-auto">
+      <table class="w-full text-left border-separate border-spacing-y-3 p-4">
+        <thead class="text-on-surface-variant/60 text-[11px] uppercase tracking-[0.15em] font-bold">
+          <tr>
+            <th class="px-4 pb-2">Người dùng</th>
+            <th class="px-4 pb-2">MSSV / Mã NV</th>
+            <th class="px-4 pb-2">Vai trò</th>
+            <th class="px-4 pb-2">Phòng ban</th>
+            <th class="px-4 pb-2">Trạng thái</th>
+            <th class="px-4 pb-2 text-right">Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Row 1: STAFF -->
+          <tr class="group">
+            <td class="px-4 py-3.5 bg-surface-container-low rounded-l-xl border-l-4 border-primary-container">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center font-bold text-on-primary text-sm">NT</div>
+                <div>
+                  <div class="font-semibold text-primary text-sm">Nguyễn Thị Bích</div>
+                  <div class="text-[11px] text-on-surface-variant">bich.nguyen@uni.edu.vn</div>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-3.5 bg-surface-container-low font-mono text-sm text-on-surface">NV001</td>
+            <td class="px-4 py-3.5 bg-surface-container-low">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-on-primary text-[10px] font-black uppercase">Nhân viên</span>
+            </td>
+            <td class="px-4 py-3.5 bg-surface-container-low text-sm text-on-surface">Phòng Đào Tạo</td>
+            <td class="px-4 py-3.5 bg-surface-container-low">
+              <span class="flex items-center gap-1.5 text-xs font-semibold text-green-700">
+                <span class="w-2 h-2 bg-green-500 rounded-full"></span> Hoạt động
+              </span>
+            </td>
+            <td class="px-4 py-3.5 bg-surface-container-low rounded-r-xl text-right">
+              <div class="flex justify-end gap-2">
+                <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant text-primary hover:bg-primary hover:text-on-primary transition-all">
+                  <span class="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+                <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant text-error hover:bg-error hover:text-on-primary transition-all">
+                  <span class="material-symbols-outlined text-[18px]">person_off</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <!-- Row 2: STUDENT -->
+          <tr class="group">
+            <td class="px-4 py-3.5 bg-surface-container-low rounded-l-xl border-l-4 border-secondary-container">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center font-bold text-on-background text-sm">TV</div>
+                <div>
+                  <div class="font-semibold text-primary text-sm">Trần Văn Minh</div>
+                  <div class="text-[11px] text-on-surface-variant">minh.tv@student.edu.vn</div>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-3.5 bg-surface-container-low font-mono text-sm text-on-surface">20210042</td>
+            <td class="px-4 py-3.5 bg-surface-container-low">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-[10px] font-black uppercase">Sinh viên</span>
+            </td>
+            <td class="px-4 py-3.5 bg-surface-container-low text-sm text-on-surface-variant italic">—</td>
+            <td class="px-4 py-3.5 bg-surface-container-low">
+              <span class="flex items-center gap-1.5 text-xs font-semibold text-green-700">
+                <span class="w-2 h-2 bg-green-500 rounded-full"></span> Hoạt động
+              </span>
+            </td>
+            <td class="px-4 py-3.5 bg-surface-container-low rounded-r-xl text-right">
+              <div class="flex justify-end gap-2">
+                <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant text-primary hover:bg-primary hover:text-on-primary transition-all">
+                  <span class="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+                <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant text-error hover:bg-error hover:text-on-primary transition-all">
+                  <span class="material-symbols-outlined text-[18px]">person_off</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <!-- Row 3: INACTIVE -->
+          <tr class="group opacity-60">
+            <td class="px-4 py-3.5 bg-surface-container rounded-l-xl border-l-4 border-outline-variant">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-on-surface-variant text-sm">LH</div>
+                <div>
+                  <div class="font-semibold text-on-surface text-sm">Lê Thị Hoa</div>
+                  <div class="text-[11px] text-on-surface-variant">hoa.le@uni.edu.vn</div>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-3.5 bg-surface-container font-mono text-sm text-on-surface">NV003</td>
+            <td class="px-4 py-3.5 bg-surface-container">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-[10px] font-black uppercase">Nhân viên</span>
+            </td>
+            <td class="px-4 py-3.5 bg-surface-container text-sm text-on-surface">Khoa CNTT</td>
+            <td class="px-4 py-3.5 bg-surface-container">
+              <span class="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant">
+                <span class="w-2 h-2 bg-outline-variant rounded-full"></span> Vô hiệu
+              </span>
+            </td>
+            <td class="px-4 py-3.5 bg-surface-container rounded-r-xl text-right">
+              <div class="flex justify-end gap-2">
+                <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant text-primary hover:bg-primary hover:text-on-primary transition-all">
+                  <span class="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+                <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant text-green-700 hover:bg-green-700 hover:text-on-primary transition-all">
+                  <span class="material-symbols-outlined text-[18px]">person_check</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Pagination -->
+      <div class="flex justify-between items-center px-4 py-4 border-t border-outline-variant/20">
+        <p class="text-xs text-on-surface-variant">Hiển thị <span class="font-bold text-primary">1–10</span> trong <span class="font-bold text-primary">248</span> người dùng</p>
+        <div class="flex gap-2">
+          <button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center hover:bg-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+          </button>
+          <button class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center text-xs font-bold">1</button>
+          <button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center text-xs font-bold hover:bg-surface-container-low transition-colors">2</button>
+          <button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center hover:bg-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- CREATE/EDIT USER MODAL -->
+<div id="create-modal" class="hidden modal-overlay" onclick="if(event.target===this) this.classList.add('hidden')">
+  <div class="bg-surface-container-lowest rounded-2xl w-full max-w-lg mx-4 shadow-2xl" onclick="event.stopPropagation()">
+    <div class="px-6 py-5 border-b border-outline-variant/20 flex justify-between items-center">
+      <div>
+        <h2 class="font-headline text-xl font-bold text-primary">Thêm người dùng mới</h2>
+        <p class="text-xs text-on-surface-variant mt-0.5">Điền thông tin tài khoản</p>
+      </div>
+      <button onclick="document.getElementById('create-modal').classList.add('hidden')" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <form class="px-6 py-5 space-y-4">
+      <div>
+        <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Họ và tên *</label>
+        <input type="text" placeholder="Nguyễn Văn A" class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary-container transition-all"/>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Email *</label>
+          <input type="email" placeholder="email@uni.edu.vn" class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary-container transition-all"/>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">MSSV / Mã NV *</label>
+          <input type="text" placeholder="20210001" class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary-container transition-all"/>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Vai trò *</label>
+          <select id="role-select" onchange="handleRoleChange()" class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary-container transition-all">
+            <option value="STUDENT">Sinh viên</option>
+            <option value="STAFF">Nhân viên</option>
+            <option value="APPROVER">Approver</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+        </div>
+        <div id="dept-field" class="hidden">
+          <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Phòng ban *</label>
+          <select class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary-container transition-all">
+            <option value="">-- Chọn phòng ban --</option>
+            <option>Phòng Đào Tạo</option>
+            <option>Khoa CNTT</option>
+            <option>Phòng Công tác SV</option>
+          </select>
+          <p id="dept-error" class="hidden text-xs text-error mt-1 font-medium">Nhân viên/Approver bắt buộc phải được gán phòng ban</p>
+        </div>
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Mật khẩu *</label>
+        <input type="password" placeholder="••••••••" class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary-container transition-all"/>
+      </div>
+    </form>
+    <div class="px-6 py-4 border-t border-outline-variant/20 flex justify-end gap-3">
+      <button onclick="document.getElementById('create-modal').classList.add('hidden')" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface font-medium text-sm hover:bg-surface-container transition-colors">Hủy bỏ</button>
+      <button class="px-5 py-2 rounded-lg bg-gradient-to-br from-primary to-primary-container text-on-primary font-semibold text-sm shadow hover:shadow-primary/30 active:scale-95 transition-all">Tạo tài khoản</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function handleRoleChange() {
+    const role = document.getElementById('role-select').value;
+    const deptField = document.getElementById('dept-field');
+    if (role === 'STAFF' || role === 'APPROVER') {
+      deptField.classList.remove('hidden');
+    } else {
+      deptField.classList.add('hidden');
+    }
+  }
+</script>
+</body></html>

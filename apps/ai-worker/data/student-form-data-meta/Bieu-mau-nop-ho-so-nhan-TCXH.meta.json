@@ -1,0 +1,42 @@
+{
+  "source_pdf": "apps\\ai-worker\\data\\student-form-data\\Bieu-mau-nop-ho-so-nhan-TCXH.pdf",
+  "generated_at": "2026-05-03T17:00:58.396882+00:00",
+  "pages": [
+    {
+      "page_number": 1,
+      "extraction_mode": "pypdf_layout",
+      "ocr_used": false,
+      "ocr_available": false,
+      "raw_chars": 2683
+    },
+    {
+      "page_number": 2,
+      "extraction_mode": "pypdf_layout",
+      "ocr_used": false,
+      "ocr_available": false,
+      "raw_chars": 2836
+    },
+    {
+      "page_number": 3,
+      "extraction_mode": "pypdf_layout",
+      "ocr_used": false,
+      "ocr_available": false,
+      "raw_chars": 2726
+    },
+    {
+      "page_number": 4,
+      "extraction_mode": "pypdf_layout",
+      "ocr_used": false,
+      "ocr_available": false,
+      "raw_chars": 3144
+    }
+  ],
+  "outputs": {
+    "raw_md": "apps\\ai-worker\\data\\student-form-data-raw\\Bieu-mau-nop-ho-so-nhan-TCXH.raw.md",
+    "clean_md": "apps\\ai-worker\\data\\student-form-data-clean\\Bieu-mau-nop-ho-so-nhan-TCXH.clean.md",
+    "schema_json": "apps\\ai-worker\\data\\student-form-data-schema\\Bieu-mau-nop-ho-so-nhan-TCXH.schema.json"
+  },
+  "warnings": [
+    "OCR fallback unavailable in current environment"
+  ]
+}

@@ -1,0 +1,81 @@
+import typography from "@tailwindcss/typography"
+import type { Config } from "tailwindcss"
+
+const config: Config = {
+  darkMode: "class",
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#003669",
+        "primary-container": "#134d8b",
+        "primary-fixed": "#d5e3ff",
+        "primary-fixed-dim": "#a6c8ff",
+        "on-primary": "#ffffff",
+        "on-primary-fixed": "#001c3b",
+        "secondary": "#735c00",
+        "secondary-container": "#fed65b",
+        "secondary-fixed": "#ffe088",
+        "secondary-fixed-dim": "#e9c349",
+        "on-secondary": "#ffffff",
+        "on-secondary-container": "#745c00",
+        "tertiary": "#73000b",
+        "tertiary-container": "#9e0013",
+        "on-tertiary": "#ffffff",
+        "surface": "#f6f9ff",
+        "surface-dim": "#d6dae1",
+        "surface-bright": "#f6f9ff",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f0f4fa",
+        "surface-container": "#eaeef5",
+        "surface-container-high": "#e4e8ef",
+        "surface-container-highest": "#dfe3e9",
+        "surface-variant": "#dfe3e9",
+        "on-surface": "#171c21",
+        "on-surface-variant": "#424750",
+        "background": "#f6f9ff",
+        "on-background": "#171c21",
+        "outline": "#737781",
+        "outline-variant": "#c2c6d2",
+        "inverse-surface": "#2c3136",
+        "inverse-primary": "#a6c8ff",
+        "inverse-on-surface": "#edf1f7",
+        "error": "#ba1a1a",
+        "error-container": "#ffdad6",
+        "on-error": "#ffffff",
+        "on-error-container": "#93000a",
+        "surface-tint": "#2d5f9e",
+      },
+      borderRadius: {
+        DEFAULT: "0.125rem",
+        sm: "0.125rem",
+        md: "0.375rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        "2xl": "1rem",
+        full: "9999px",
+      },
+      fontFamily: {
+        headline: ["var(--font-noto-serif)", "serif"],
+        body: ["var(--font-be-vietnam-pro)", "sans-serif"],
+        label: ["var(--font-be-vietnam-pro)", "sans-serif"],
+        sans: ["var(--font-be-vietnam-pro)", "sans-serif"],
+        serif: ["var(--font-noto-serif)", "serif"],
+      },
+      backgroundImage: {
+        "academic-gradient": "linear-gradient(135deg, #003669 0%, #134d8b 100%)",
+      },
+      boxShadow: {
+        "ambient": "0 8px 32px 0 rgba(23,28,33,0.04)",
+        "ambient-lg": "0 16px 48px 0 rgba(23,28,33,0.06)",
+      },
+    },
+  },
+  plugins: [typography],
+}
+
+export default config

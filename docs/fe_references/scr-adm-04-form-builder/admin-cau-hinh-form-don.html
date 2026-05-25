@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SCR-ADM-04 | Visual Form Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "on-surface-variant": "#424750", "surface": "#f6f9ff",
+          "surface-container": "#eaeef5", "surface-container-high": "#e4e8ef",
+          "surface-container-highest": "#dfe3e9", "surface-container-low": "#f0f4fa",
+          "surface-container-lowest": "#ffffff", "primary": "#003669",
+          "primary-container": "#134d8b", "primary-fixed": "#d5e3ff",
+          "on-primary": "#ffffff", "on-primary-fixed": "#001c3b",
+          "secondary": "#735c00", "secondary-container": "#fed65b",
+          "on-background": "#171c21", "outline-variant": "#c2c6d2",
+          "on-surface": "#171c21", "error": "#ba1a1a",
+        },
+        fontFamily: { headline: ["Noto Serif"], body: ["Inter"] }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  body { font-family: 'Inter', sans-serif; }
+  h1,h2,h3 { font-family: 'Noto Serif', serif; }
+  .field-card { cursor: grab; transition: all 0.2s ease; }
+  .field-card:hover { transform: translateX(2px); }
+  .field-card.selected { border-left: 4px solid #003669; background-color: #f0f4fa; }
+  .type-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+  .tab-btn { padding: 6px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .tab-btn.active { background-color: #003669; color: white; }
+  .tab-btn:not(.active) { color: #424750; }
+  .tab-btn:not(.active):hover { background-color: #f0f4fa; }
+  .drag-hint { opacity: 0.5; font-size: 11px; }
+</style>
+</head>
+<body class="bg-surface text-on-background min-h-screen flex flex-col">
+
+<!-- TopNav -->
+<header class="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-outline-variant/20">
+  <nav class="flex justify-between items-center px-6 py-3 max-w-screen-xl mx-auto">
+    <div class="flex items-center gap-4">
+      <span class="font-headline text-xl font-black text-primary">The Digital Chancellor</span>
+      <span class="text-on-surface-variant text-sm">/ Admin / Loại hồ sơ / Cấu hình Form</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-outline-variant text-on-surface font-medium text-sm hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-[18px]">preview</span>
+        Xem trước
+      </button>
+      <button class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-br from-primary to-primary-container text-on-primary font-semibold text-sm shadow hover:shadow-primary/30 active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-[18px]">save</span>
+        Lưu Form
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main class="flex-1 max-w-screen-xl mx-auto px-6 py-6 w-full">
+  <!-- Page Header -->
+  <div class="flex items-center gap-4 mb-6">
+    <button class="w-9 h-9 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+      <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+    </button>
+    <div>
+      <h1 class="text-2xl font-headline font-bold text-primary">Visual Form Builder</h1>
+      <p class="text-xs text-on-surface-variant mt-0.5">Đơn xin nghỉ vắng thi — Kéo thả để cấu hình các trường nhập liệu</p>
+    </div>
+    <div class="ml-auto flex items-center gap-2 text-xs text-on-surface-variant bg-surface-container px-3 py-1.5 rounded-lg">
+      <span class="material-symbols-outlined text-[16px] text-secondary">auto_awesome</span>
+      8 trường đã cấu hình
+    </div>
+  </div>
+
+  <!-- 3-column layout: Types | Fields | Editor -->
+  <div class="grid grid-cols-[220px_1fr_320px] gap-4 h-[calc(100vh-180px)]">
+
+    <!-- LEFT: Field Type Palette -->
+    <div class="bg-surface-container-low rounded-xl p-1">
+      <div class="bg-surface-container-lowest rounded-lg h-full p-4 overflow-y-auto">
+        <p class="text-[11px] text-on-surface-variant font-bold uppercase tracking-widest mb-3">Loại trường</p>
+        <p class="text-[10px] text-on-surface-variant/60 mb-4 drag-hint">Kéo thả vào danh sách bên phải</p>
+        
+        <div class="space-y-1.5">
+          <!-- Type items -->
+          <div class="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-surface-container cursor-grab active:cursor-grabbing transition-colors border border-transparent hover:border-outline-variant/30" draggable="true">
+            <span class="material-symbols-outlined text-[20px] text-primary">short_text</span>
+            <div>
+              <p class="text-xs font-semibold text-on-surface">Câu trả lời ngắn</p>
+              <span class="type-badge bg-primary-fixed text-on-primary-fixed">SHORT_TEXT</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-surface-container cursor-grab transition-colors border border-transparent hover:border-outline-variant/30" draggable="true">
+            <span class="material-symbols-outlined text-[20px] text-primary">notes</span>
+            <div>
+              <p class="text-xs font-semibold text-on-surface">Đoạn văn</p>
+              <span class="type-badge bg-primary-fixed text-on-primary-fixed">PARAGRAPH</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-surface-container cursor-grab transition-colors border border-transparent hover:border-outline-variant/30" draggable="true">
+            <span class="material-symbols-outlined text-[20px] text-secondary">radio_button_checked</span>
+            <div>
+              <p class="text-xs font-semibold text-on-surface">Chọn một</p>
+              <span class="type-badge bg-secondary-container text-on-background">SINGLE_CHOICE</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-surface-container cursor-grab transition-colors border border-transparent hover:border-outline-variant/30" draggable="true">
+            <span class="material-symbols-outlined text-[20px] text-secondary">check_box</span>
+            <div>
+              <p class="text-xs font-semibold text-on-surface">Chọn nhiều</p>
+              <span class="type-badge bg-secondary-container text-on-background">MULTI_CHOICE</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-surface-container cursor-grab transition-colors border border-transparent hover:border-outline-variant/30" draggable="true">
+            <span class="material-symbols-outlined text-[20px] text-secondary">arrow_drop_down_circle</span>
+            <div>
+              <p class="text-xs font-semibold text-on-surface">Dropdown</p>
+              <span class="type-badge bg-secondary-container text-on-background">DROPDOWN</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-surface-container cursor-grab transition-colors border border-transparent hover:border-outline-variant/30" draggable="true">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant">calendar_today</span>
+            <div>
+              <p class="text-xs font-semibold text-on-surface">Ngày / Giờ</p>
+              <span class="type-badge bg-surface-container-high text-on-surface">DATE</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-surface-container cursor-grab transition-colors border border-transparent hover:border-outline-variant/30" draggable="true">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant">linear_scale</span>
+            <div>
+              <p class="text-xs font-semibold text-on-surface">Thang điểm</p>
+              <span class="type-badge bg-surface-container-high text-on-surface">SCALE</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-surface-container cursor-grab transition-colors border border-transparent hover:border-outline-variant/30" draggable="true">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant">attach_file</span>
+            <div>
+              <p class="text-xs font-semibold text-on-surface">Tải file lên</p>
+              <span class="type-badge bg-surface-container-high text-on-surface">FILE_UPLOAD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE: Field List (Drop zone) -->
+    <div class="bg-surface-container-low rounded-xl p-1">
+      <div class="bg-surface-container-lowest rounded-lg h-full p-4 overflow-y-auto">
+        <div class="flex items-center justify-between mb-4">
+          <p class="text-[11px] text-on-surface-variant font-bold uppercase tracking-widest">Danh sách trường</p>
+          <p class="text-[10px] text-on-surface-variant/60 drag-hint">Kéo để sắp xếp lại</p>
+        </div>
+        
+        <!-- Field list -->
+        <div class="space-y-2" id="field-list">
+          <!-- Field 1 - SELECTED -->
+          <div class="field-card selected bg-surface-container-low rounded-xl p-3 flex items-center gap-3 border border-outline-variant/30" onclick="selectField(this)">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 cursor-grab">drag_indicator</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="material-symbols-outlined text-[16px] text-primary">short_text</span>
+                <p class="text-sm font-semibold text-primary truncate">Họ và tên</p>
+                <span class="ml-auto text-[10px] bg-error/10 text-error font-bold px-1.5 py-0.5 rounded">BẮT BUỘC</span>
+              </div>
+              <p class="text-[11px] text-on-surface-variant ml-5">Câu trả lời ngắn · Tối đa 150 ký tự</p>
+            </div>
+            <button class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-error/10 hover:text-error transition-colors">
+              <span class="material-symbols-outlined text-[16px]">delete</span>
+            </button>
+          </div>
+
+          <!-- Field 2 -->
+          <div class="field-card bg-surface-container-low rounded-xl p-3 flex items-center gap-3 border border-transparent hover:border-outline-variant/30" onclick="selectField(this)">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 cursor-grab">drag_indicator</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="material-symbols-outlined text-[16px] text-primary">notes</span>
+                <p class="text-sm font-semibold text-on-surface truncate">Lý do xin nghỉ</p>
+                <span class="ml-auto text-[10px] bg-error/10 text-error font-bold px-1.5 py-0.5 rounded">BẮT BUỘC</span>
+              </div>
+              <p class="text-[11px] text-on-surface-variant ml-5">Đoạn văn · Tối đa 500 ký tự</p>
+            </div>
+            <button class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-error/10 hover:text-error transition-colors">
+              <span class="material-symbols-outlined text-[16px]">delete</span>
+            </button>
+          </div>
+
+          <!-- Field 3 -->
+          <div class="field-card bg-surface-container-low rounded-xl p-3 flex items-center gap-3 border border-transparent hover:border-outline-variant/30" onclick="selectField(this)">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 cursor-grab">drag_indicator</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="material-symbols-outlined text-[16px] text-secondary">radio_button_checked</span>
+                <p class="text-sm font-semibold text-on-surface truncate">Hình thức nghỉ</p>
+                <span class="ml-auto text-[10px] bg-error/10 text-error font-bold px-1.5 py-0.5 rounded">BẮT BUỘC</span>
+              </div>
+              <p class="text-[11px] text-on-surface-variant ml-5">Chọn một · 2 lựa chọn</p>
+            </div>
+            <button class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-error/10 hover:text-error transition-colors">
+              <span class="material-symbols-outlined text-[16px]">delete</span>
+            </button>
+          </div>
+
+          <!-- Field 4 -->
+          <div class="field-card bg-surface-container-low rounded-xl p-3 flex items-center gap-3 border border-transparent hover:border-outline-variant/30" onclick="selectField(this)">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 cursor-grab">drag_indicator</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant">calendar_today</span>
+                <p class="text-sm font-semibold text-on-surface truncate">Ngày bắt đầu nghỉ</p>
+                <span class="ml-auto text-[10px] bg-error/10 text-error font-bold px-1.5 py-0.5 rounded">BẮT BUỘC</span>
+              </div>
+              <p class="text-[11px] text-on-surface-variant ml-5">Ngày / Giờ</p>
+            </div>
+            <button class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-error/10 hover:text-error transition-colors">
+              <span class="material-symbols-outlined text-[16px]">delete</span>
+            </button>
+          </div>
+
+          <!-- Field 5 -->
+          <div class="field-card bg-surface-container-low rounded-xl p-3 flex items-center gap-3 border border-transparent hover:border-outline-variant/30" onclick="selectField(this)">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 cursor-grab">drag_indicator</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant">attach_file</span>
+                <p class="text-sm font-semibold text-on-surface truncate">Minh chứng y tế</p>
+                <span class="ml-auto text-[10px] bg-surface-container text-on-surface-variant font-bold px-1.5 py-0.5 rounded">Tùy chọn</span>
+              </div>
+              <p class="text-[11px] text-on-surface-variant ml-5">Tải file lên · .pdf, .jpg, .png</p>
+            </div>
+            <button class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-error/10 hover:text-error transition-colors">
+              <span class="material-symbols-outlined text-[16px]">delete</span>
+            </button>
+          </div>
+
+          <!-- Drop zone hint -->
+          <div class="border-2 border-dashed border-outline-variant/40 rounded-xl p-4 text-center text-on-surface-variant text-xs mt-3">
+            <span class="material-symbols-outlined text-[24px] block mb-1 opacity-30">add_circle</span>
+            Kéo loại trường vào đây để thêm
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Field Editor Panel -->
+    <div class="bg-surface-container-low rounded-xl p-1">
+      <div class="bg-surface-container-lowest rounded-lg h-full p-4 overflow-y-auto">
+        <p class="text-[11px] text-on-surface-variant font-bold uppercase tracking-widest mb-4">Chi tiết trường</p>
+
+        <!-- Tab bar for field config -->
+        <div class="flex gap-1 bg-surface-container p-1 rounded-lg mb-5">
+          <button class="tab-btn active flex-1">Cơ bản</button>
+          <button class="tab-btn flex-1">Xác thực</button>
+        </div>
+
+        <!-- Editor content for current selected field -->
+        <div class="space-y-4">
+          <div>
+            <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Loại trường</label>
+            <div class="flex items-center gap-2 bg-surface-container-high rounded-lg px-3 py-2.5">
+              <span class="material-symbols-outlined text-[18px] text-primary">short_text</span>
+              <span class="text-sm font-semibold text-on-surface">Câu trả lời ngắn</span>
+              <span class="ml-auto text-[10px] bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full font-bold">SHORT_TEXT</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Nhãn trường *</label>
+            <input type="text" value="Họ và tên" class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container transition-all"/>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Văn bản gợi ý (Placeholder)</label>
+            <input type="text" placeholder="Ví dụ: Nhập họ và tên..." class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm text-on-surface focus:ring-2 focus:ring-primary-container transition-all"/>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-1.5">Tối đa ký tự</label>
+            <input type="number" value="150" class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm text-on-surface focus:ring-2 focus:ring-primary-container transition-all"/>
+          </div>
+
+          <!-- Required toggle -->
+          <div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl">
+            <div>
+              <p class="text-sm font-semibold text-on-surface">Bắt buộc điền</p>
+              <p class="text-[11px] text-on-surface-variant">Sinh viên không thể để trống</p>
+            </div>
+            <div class="relative">
+              <input type="checkbox" checked class="sr-only peer" id="required-toggle">
+              <label for="required-toggle" class="w-11 h-6 bg-outline-variant peer-checked:bg-primary rounded-full cursor-pointer transition-colors block relative">
+                <span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5 peer-checked:left-0 shadow-sm"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Preview -->
+          <div class="mt-4 pt-4 border-t border-outline-variant/20">
+            <p class="text-[11px] text-on-surface-variant font-bold uppercase tracking-widest mb-3">Xem trước</p>
+            <div class="bg-surface-container-low rounded-xl p-4">
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1.5">
+                Họ và tên <span class="text-error">*</span>
+              </label>
+              <input disabled placeholder="Nhập họ và tên..." class="w-full bg-surface-container-high border-none rounded-lg px-3 py-2.5 text-sm text-on-surface-variant opacity-70"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  function selectField(el) {
+    document.querySelectorAll('.field-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+  // Toggle checkbox demo
+  document.querySelectorAll('[for="required-toggle"]').forEach(lb => {
+    lb.addEventListener('click', () => {
+      const chk = document.getElementById('required-toggle');
+      const dot = lb.querySelector('span');
+      if (chk.checked) {
+        dot.style.transform = '';
+      } else {
+        dot.style.transform = 'translateX(20px)';
+      }
+    });
+  });
+</script>
+</body></html>

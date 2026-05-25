@@ -1,0 +1,60 @@
+{
+  "students": [
+    {
+      "student_id": "SV2021001",
+      "full_name": "Hoàng Văn Em",
+      "email": "sv001@student.university.edu.vn",
+      "faculty": "Công nghệ thông tin",
+      "major": "Kỹ thuật phần mềm",
+      "intake_year": 2021,
+      "gpa": 3.4,
+      "tuition_debt": 0,
+      "attendance_violation": false,
+      "academic_warning": false,
+      "enrollment_status": "ACTIVE",
+      "phone": "0901234501"
+    },
+    {
+      "student_id": "SV2021002",
+      "full_name": "Nguyễn Thị Phương",
+      "email": "sv002@student.university.edu.vn",
+      "faculty": "Kinh tế",
+      "major": "Tài chính - Ngân hàng",
+      "intake_year": 2021,
+      "gpa": 3.1,
+      "tuition_debt": 0,
+      "attendance_violation": false,
+      "academic_warning": false,
+      "enrollment_status": "ACTIVE",
+      "phone": "0901234502"
+    },
+    {
+      "student_id": "SV2020001",
+      "full_name": "Trần Văn Hùng",
+      "email": "sv2020001@student.university.edu.vn",
+      "faculty": "Công nghệ thông tin",
+      "major": "Hệ thống thông tin",
+      "intake_year": 2020,
+      "gpa": 2.8,
+      "tuition_debt": 4500000,
+      "attendance_violation": true,
+      "academic_warning": true,
+      "enrollment_status": "ACTIVE",
+      "phone": "0901234503"
+    },
+    {
+      "student_id": "SV2020002",
+      "full_name": "Lê Thị Mai",
+      "email": "sv2020002@student.university.edu.vn",
+      "faculty": "Kỹ thuật",
+      "major": "Kỹ thuật điện tử",
+      "intake_year": 2020,
+      "gpa": 3.6,
+      "tuition_debt": 0,
+      "attendance_violation": false,
+      "academic_warning": false,
+      "enrollment_status": "ACTIVE",
+      "phone": "0901234504"
+    }
+  ]
+}
